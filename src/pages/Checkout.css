@@ -1,0 +1,257 @@
+
+.checkout-page {
+  min-height: 70vh;
+  padding: 70px 48px 100px;
+  background-color: #faf7f2;
+  color: #493326;
+}
+
+.checkout-page__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.checkout-page__heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.checkout-page__eyebrow {
+  color: #a47755;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.checkout-page__title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4vw, 50px);
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.checkout-page__subtitle {
+  color: #79685c;
+  font-size: 14px;
+}
+
+.checkout-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 45px;
+}
+
+.checkout-form,
+.checkout-summary {
+  padding: 32px;
+  background-color: #f3ede4;
+}
+
+.checkout-form__title,
+.checkout-summary__title {
+  color: #493326;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+.checkout-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.checkout-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.checkout-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.checkout-form__label {
+  color: #79685c;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.checkout-form__input,
+.checkout-form__textarea {
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #d9c9b8;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #493326;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.checkout-form__input:focus,
+.checkout-form__textarea:focus {
+  border-color: #493326;
+}
+
+.checkout-form__input::placeholder,
+.checkout-form__textarea::placeholder {
+  color: #a99a8d;
+}
+
+.checkout-form__textarea {
+  min-height: 115px;
+  resize: vertical;
+}
+
+.checkout-form__error {
+  color: #a34b4b;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.checkout-summary__items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-summary__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d9c9b8;
+}
+
+.checkout-summary__item-name {
+  color: #493326;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.checkout-summary__item-meta {
+  color: #79685c;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.checkout-summary__item-price {
+  flex-shrink: 0;
+  color: #493326;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkout-summary__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid #cbb8a5;
+  color: #493326;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.checkout-page__place-order {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 28px;
+  border: 1px solid #493326;
+  background-color: #493326;
+  color: #faf7f2;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.checkout-page__place-order:hover {
+  background-color: #a47755;
+  border-color: #a47755;
+}
+
+.checkout-page__back {
+  display: inline-block;
+  margin-top: 25px;
+  color: #79685c;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.checkout-page__empty {
+  padding: 65px 20px;
+  background-color: #f3ede4;
+  text-align: center;
+}
+
+.checkout-page__empty h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.checkout-page__empty a {
+  color: #a47755;
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .checkout-page {
+    padding: 60px 30px 80px;
+  }
+
+  .checkout-page__layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 550px) {
+  .checkout-page {
+    padding: 50px 18px 65px;
+  }
+
+  .checkout-page__heading {
+    margin-bottom: 35px;
+  }
+
+  .checkout-form,
+  .checkout-summary {
+    padding: 24px 18px;
+  }
+
+  .checkout-form__grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .checkout-form__field--full {
+    grid-column: auto;
+  }
+
+  .checkout-form__title,
+  .checkout-summary__title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 350px) {
+  .checkout-page {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+}

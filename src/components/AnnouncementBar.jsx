@@ -1,0 +1,31 @@
+
+import { ArrowRight, Sparkles } from "lucide-react";
+import "./AnnouncementBar.css";
+
+function AnnouncementBar() {
+  return (
+    <div className="announcement-bar">
+      <div className="announcement-bar__content">
+
+        <Sparkles
+          className="announcement-bar__icon"
+          size={15}
+          strokeWidth={1.3}
+        />
+
+        <p className="announcement-bar__text">
+          A Little Something Special — Free Shipping on Orders Above ₹2,000
+        </p>
+
+        <ArrowRight
+          className="announcement-bar__icon"
+          size={15}
+          strokeWidth={1.4}
+        />
+
+      </div>
+    </div>
+  );
+}
+
+export default AnnouncementBar;

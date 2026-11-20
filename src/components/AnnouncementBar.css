@@ -1,0 +1,50 @@
+
+.announcement-bar {
+  width: 100%;
+  background-color: #493326;
+  color: #faf7f2;
+  padding: 17px 24px;
+}
+
+.announcement-bar__content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.announcement-bar__icon {
+  flex-shrink: 0;
+  color: #d9bfa5;
+}
+
+.announcement-bar__text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1.7;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .announcement-bar {
+    padding: 13px 14px;
+  }
+
+  .announcement-bar__content {
+    gap: 12px;
+  }
+
+  .announcement-bar__text {
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+
+  .announcement-bar__icon {
+    width: 13px;
+    height: 13px;
+  }
+}

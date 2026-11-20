@@ -1,0 +1,146 @@
+
+.navbar {
+  width: 100%;
+  background: #faf7f2;
+  border-bottom: 1px solid #e9dfd3;
+  position: relative;
+  z-index: 20;
+}
+
+.navbar__container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.navbar__main {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.navbar__logo {
+  color: #493326;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.navbar__link {
+  color: #493326;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar__link:hover {
+  color: #a47755;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #493326;
+}
+
+.navbar__icon-button,
+.navbar__icon-link,
+.navbar__menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.navbar__menu-button {
+  display: none;
+}
+
+.navbar__search {
+  padding: 0 0 20px;
+}
+
+.navbar__search input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #d9c9b8;
+  background: #ffffff;
+  color: #493326;
+  font-size: 14px;
+  outline: none;
+}
+
+.navbar__search input:focus {
+  border-color: #493326;
+}
+
+.navbar__mobile-links {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .navbar__container {
+    padding: 0 28px;
+  }
+
+  .navbar__main {
+    min-height: 76px;
+  }
+
+  .navbar__menu-button {
+    display: inline-flex;
+  }
+
+  .navbar__desktop-links {
+    display: none;
+  }
+
+  .navbar__mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 12px 0 26px;
+  }
+
+  .navbar__mobile-links .navbar__link {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__container {
+    padding: 0 18px;
+  }
+
+  .navbar__logo {
+    font-size: 23px;
+    letter-spacing: 2px;
+  }
+
+  .navbar__actions {
+    gap: 12px;
+  }
+
+  .navbar__actions svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,191 @@
+
+.featured-collections {
+  padding: 100px 48px;
+  background-color: #faf7f2;
+}
+
+.featured-collections__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.featured-collections__heading {
+  text-align: center;
+  margin-bottom: 58px;
+}
+
+.featured-collections__eyebrow {
+  color: #a47755;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.featured-collections__title {
+  color: #493326;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.featured-collections__description {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #79685c;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.featured-collections__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.collection-card {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.collection-card__image-wrap {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  background-color: #e9dfd3;
+}
+
+.collection-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.collection-card:hover .collection-card__image {
+  transform: scale(1.05);
+}
+
+.collection-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.6),
+    transparent 65%
+  );
+}
+
+.collection-card__content {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 30px;
+}
+
+.collection-card__label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.collection-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.collection-card__name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  font-weight: 400;
+  margin-bottom: 9px;
+}
+
+.collection-card__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.collection-card__arrow {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.collection-card:hover .collection-card__arrow {
+  background-color: #ffffff;
+  color: #493326;
+}
+
+@media (max-width: 1023px) {
+  .featured-collections {
+    padding: 80px 32px;
+  }
+
+  .featured-collections__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .collection-card__image-wrap {
+    height: 420px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .featured-collections {
+    padding: 60px 16px;
+  }
+
+  .featured-collections__heading {
+    margin-bottom: 38px;
+  }
+
+  .featured-collections__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .collection-card__image-wrap {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .collection-card__image {
+    object-position: center;
+  }
+
+  .collection-card__content {
+    padding: 22px;
+  }
+
+  .collection-card__name {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 380px) {
+  .collection-card__image-wrap {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Men's collection image adjustment */
+.collection-card__image--men {
+  object-position: center top;
+}
