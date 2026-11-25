@@ -10,7 +10,7 @@ function FeaturedProducts() {
   );
 
   return (
-    <section className="featured-products">
+    <section className="featured-products" aria-labelledby="featured-products-title">
       <div className="featured-products__container">
 
         <div className="featured-products__heading">
@@ -18,7 +18,7 @@ function FeaturedProducts() {
             Curated For You
           </p>
 
-          <h2 className="featured-products__title">
+          <h2 className="featured-products__title" id="featured-products-title">
             Our Featured Pieces
           </h2>
 
@@ -33,7 +33,9 @@ function FeaturedProducts() {
             <div className="featured-product" key={product.id}>
 
               <div className="featured-product__image-wrap">
-                <Link to={`/product/${product.id}`}>
+                <Link to={`/product/${product.id}`}
+                      aria-label={`View ${product.name} details`}
+                >
                   <img
                     src={product.image}
                     alt={product.name}
@@ -55,6 +57,7 @@ function FeaturedProducts() {
               </p>
 
               <p className="featured-product__price">
+                 <span className="sr-only">Price: </span>
                 ₹{product.price.toLocaleString("en-IN")}
               </p>
 

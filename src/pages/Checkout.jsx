@@ -7,8 +7,16 @@ function Checkout() {
   const navigate = useNavigate();
 
   const [cart] = useState(() => {
-    return JSON.parse(localStorage.getItem("cart") || "[]");
-  });
+  try {
+    const savedCart = JSON.parse(
+      localStorage.getItem("cart") || "[]"
+    );
+
+    return Array.isArray(savedCart) ? savedCart : [];
+  } catch {
+    return [];
+  }
+});
 
   const [formData, setFormData] = useState({
     name: "",
@@ -76,9 +84,13 @@ function Checkout() {
       date: new Date().toLocaleDateString("en-IN"),
     };
 
-    const previousOrders = JSON.parse(
+    const savedOrders = JSON.parse(
       localStorage.getItem("orders") || "[]"
     );
+
+    const previousOrders = Array.isArray(savedOrders)
+      ? savedOrders
+    : [];
 
     localStorage.setItem(
       "orders",
@@ -134,8 +146,10 @@ function Checkout() {
                     name="name"
                     type="text"
                     placeholder="Enter your full name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -149,8 +163,10 @@ function Checkout() {
                     name="email"
                     type="email"
                     placeholder="Enter your email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -163,9 +179,13 @@ function Checkout() {
                     id="phone"
                     name="phone"
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="numeric"
+                    maxLength={10}
                     placeholder="10-digit phone number"
                     value={formData.phone}
                     onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -177,9 +197,11 @@ function Checkout() {
                     className="checkout-form__textarea"
                     id="address"
                     name="address"
+                    autoComplete="street-address"
                     placeholder="Enter your complete delivery address"
                     value={formData.address}
                     onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -192,9 +214,11 @@ function Checkout() {
                     id="city"
                     name="city"
                     type="text"
+                    autoComplete="address-level2"
                     placeholder="Enter your city"
                     value={formData.city}
                     onChange={handleChange}
+                    required
                   />
                 </div>
 
@@ -209,9 +233,11 @@ function Checkout() {
                     type="text"
                     inputMode="numeric"
                     maxLength={6}
+                    autoComplete="postal-code"
                     placeholder="6-digit PIN code"
                     value={formData.pincode}
                     onChange={handleChange}
+                    required
                   />
                 </div>
               </div>
@@ -234,10 +260,16 @@ function Checkout() {
               </Link>
             </form>
 
-            <aside className="checkout-summary">
-              <h2 className="checkout-summary__title">
+            <aside className="checkout-summary"
+                  aria-labelledby="checkout-summary-title"
+            >
+              
+              <h2
+                className="checkout-summary__title"
+                id="checkout-summary-title"
+              >
                 Order Summary
-              </h2>
+            </h2>
 
               <div className="checkout-summary__items">
                 {cart.map((item) => (

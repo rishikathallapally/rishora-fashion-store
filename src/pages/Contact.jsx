@@ -121,7 +121,7 @@ function Contact() {
             Send Us a Message
           </h2>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
+          <form className="contact-form" onSubmit={handleSubmit} aria-label="Contact form">
             <div className="contact-form__group">
               <label className="contact-form__label" htmlFor="contact-name">
                 Full Name
@@ -131,9 +131,12 @@ function Contact() {
                 id="contact-name"
                 className="contact-form__input"
                 name="name"
+                type="text"
+                autoComplete="name"
                 placeholder="Enter your name"
                 value={formData.name}
                 onChange={handleChange}
+                required
               />
             </div>
 
@@ -147,9 +150,11 @@ function Contact() {
                 className="contact-form__input"
                 name="email"
                 type="email"
+                autoComplete="email"
                 placeholder="Enter your email"
                 value={formData.email}
                 onChange={handleChange}
+                required
               />
             </div>
 
@@ -165,6 +170,7 @@ function Contact() {
                 placeholder="What is this about?"
                 value={formData.subject}
                 onChange={handleChange}
+                required
               />
             </div>
 
@@ -180,6 +186,7 @@ function Contact() {
                 placeholder="Write your message..."
                 value={formData.message}
                 onChange={handleChange}
+                required
               />
             </div>
 

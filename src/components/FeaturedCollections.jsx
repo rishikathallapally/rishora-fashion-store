@@ -29,7 +29,7 @@ const collections = [
 
 function FeaturedCollections() {
   return (
-    <section className="featured-collections">
+    <section className="featured-collections" aria-labelledby="featured-collections-title">
       <div className="featured-collections__container">
 
         <div className="featured-collections__heading">
@@ -37,7 +37,7 @@ function FeaturedCollections() {
             Explore Our World
           </p>
 
-          <h2 className="featured-collections__title">
+          <h2 className="featured-collections__title" id="featured-collections-title">
             Discover Your Style
           </h2>
 
@@ -81,7 +81,7 @@ function FeaturedCollections() {
                     </div>
 
                     <span className="collection-card__arrow">
-                      <ArrowUpRight size={19} />
+                      <ArrowUpRight size={19} aria-hidden="true"  />
                     </span>
                   </div>
                 </div>

@@ -102,7 +102,8 @@
 
 .checkout-form__input::placeholder,
 .checkout-form__textarea::placeholder {
-  color: #a99a8d;
+  color: #79685c;
+  opacity: 1;
 }
 
 .checkout-form__textarea {
@@ -160,6 +161,7 @@
   color: #493326;
   font-size: 16px;
   font-weight: 600;
+  flex-wrap: wrap;
 }
 
 .checkout-page__place-order {
@@ -209,6 +211,26 @@
   font-size: 13px;
 }
 
+.checkout-form__input:focus-visible,
+.checkout-form__textarea:focus-visible,
+.checkout-page button:focus-visible,
+.checkout-page a:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 3px;
+}
+
+.checkout-summary__item > div {
+  min-width: 0;
+}
+
+.checkout-summary__item-name {
+  overflow-wrap: anywhere;
+}
+
+.checkout-summary__item-price {
+  white-space: nowrap;
+}
+
 @media (max-width: 850px) {
   .checkout-page {
     padding: 60px 30px 80px;
@@ -253,5 +275,14 @@
   .checkout-page {
     padding-right: 13px;
     padding-left: 13px;
+  }
+
+  .checkout-form,
+  .checkout-summary {
+  padding: 20px 14px;
+  }
+
+  .checkout-summary__item {
+  gap: 10px;
   }
 }

@@ -32,7 +32,7 @@ function WishlistButton({ productId }) {
       JSON.stringify(updatedWishlist)
     );
 
-    setIsWishlisted(!isWishlisted);
+    setIsWishlisted(updatedWishlist.includes(productId));
   }
 
   return (
@@ -41,7 +41,11 @@ function WishlistButton({ productId }) {
         isWishlisted ? "wishlist-button--active" : ""
       }`}
       onClick={toggleWishlist}
-      aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+      aria-label={
+        isWishlisted
+          ? "Remove from wishlist"
+          : "Add to wishlist"
+      }
       aria-pressed={isWishlisted}
       type="button"
     >
@@ -50,6 +54,7 @@ function WishlistButton({ productId }) {
         fill={isWishlisted ? "currentColor" : "none"}
         color="currentColor"
         strokeWidth={1.6}
+        aria-hidden="true"
       />
     </button>
   );

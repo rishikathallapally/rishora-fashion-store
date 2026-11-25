@@ -13,7 +13,14 @@ function ProductDetails() {
   );
 
   const [selectedSize, setSelectedSize] = useState("");
-  const [quantity, setQuantity] = useState(1);
+const [quantity, setQuantity] = useState(1);
+const [previousId, setPreviousId] = useState(id);
+
+if (previousId !== id) {
+  setPreviousId(id);
+  setSelectedSize("");
+  setQuantity(1);
+}
 
   const [wishlist, setWishlist] = useState(() => {
     return JSON.parse(localStorage.getItem("wishlist") || "[]");
@@ -27,6 +34,13 @@ function ProductDetails() {
       </main>
     );
   }
+
+  const isAccessory = product.category === "accessories";
+
+  const sizes = ["S", "M", "L", "XL"];
+
+  // Accessories automatically use One Size.
+  const cartSize = isAccessory ? "One Size" : selectedSize;
 
   const isWishlisted = wishlist.includes(product.id);
 
@@ -49,33 +63,33 @@ function ProductDetails() {
     );
   }
 
-  const sizes = ["S", "M", "L", "XL"];
-
   function handleAddToCart() {
-    const cart = JSON.parse(
-      localStorage.getItem("cart") || "[]"
-    );
+  const savedCart = JSON.parse(
+    localStorage.getItem("cart") || "[]"
+  );
 
-    const existingItem = cart.find(
-      (item) =>
-        item.id === product.id &&
-        item.size === selectedSize
-    );
+  const cart = Array.isArray(savedCart) ? savedCart : [];
 
-    if (existingItem) {
-      existingItem.quantity += quantity;
-    } else {
-      cart.push({
-        ...product,
-        size: selectedSize,
-        quantity,
-      });
-    }
+  const existingItem = cart.find(
+    (item) =>
+      item.id === product.id &&
+      item.size === cartSize
+  );
 
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    alert("Product added to cart!");
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.push({
+      ...product,
+      size: cartSize,
+      quantity,
+    });
   }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  alert("Product added to cart!");
+}
 
   return (
     <main className="product-details">
@@ -88,7 +102,7 @@ function ProductDetails() {
           <div className="product-details__image-wrap">
             <img
               src={product.image}
-              alt={product.name}
+              alt={`${product.name} - RISHORA fashion collection`}
               className="product-details__image"
             />
           </div>
@@ -119,59 +133,75 @@ function ProductDetails() {
               onClick={toggleWishlist}
               type="button"
               aria-pressed={isWishlisted}
+              aria-label={
+                    isWishlisted
+                      ? `Remove ${product.name} from wishlist`
+                      : `Add ${product.name} to wishlist`
+              }
             >
               <Heart
                 size={19}
                 fill={isWishlisted ? "currentColor" : "none"}
+                aria-hidden="true"
               />
               {isWishlisted
                 ? "Remove from Wishlist"
                 : "Add to Wishlist"}
             </button>
 
-            <h3 className="product-details__section-title">
-              Select Size
-            </h3>
+            {isAccessory ? (
+              <h3 className="product-details__section-title">
+                Size: One Size
+              </h3>
+            ) : (
+              <>
+                <h3 className="product-details__section-title">
+                  Select Size
+                </h3>
 
-            <div className="product-details__sizes">
-              {sizes.map((size) => (
-                <button
-                  key={size}
-                  type="button"
-                  className={`product-details__size ${
-                    selectedSize === size
-                      ? "product-details__size--selected"
-                      : ""
-                  }`}
-                  onClick={() => setSelectedSize(size)}
-                  aria-pressed={selectedSize === size}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
+                <div className="product-details__sizes" role="group" aria-label="Select product size">
+                  {sizes.map((size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      className={`product-details__size ${
+                        selectedSize === size
+                          ? "product-details__size--selected"
+                          : ""
+                      }`}
+                      onClick={() => setSelectedSize(size)}
+                      aria-pressed={selectedSize === size}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
 
             <h3 className="product-details__section-title">
               Quantity
             </h3>
 
             <div className="product-details__quantity">
-              <div className="product-details__quantity-control">
+              <div className="product-details__quantity-control" role="group" aria-label="Select product quantity">
                 <button
                   type="button"
                   onClick={() =>
                     setQuantity(Math.max(1, quantity - 1))
                   }
                   aria-label="Decrease quantity"
+                  disabled={quantity <= 1}
                 >
                   −
                 </button>
 
-                <span>{quantity}</span>
+                <span aria-live="polite">{quantity}</span>
 
                 <button
                   type="button"
-                  onClick={() => setQuantity(quantity + 1)}
+                  onClick={() => setQuantity(Math.min(10, quantity + 1))}
+                  disabled={quantity >= 10}
                   aria-label="Increase quantity"
                 >
                   +
@@ -182,10 +212,10 @@ function ProductDetails() {
             <button
               className="product-details__cart-button"
               onClick={handleAddToCart}
-              disabled={!selectedSize}
+              disabled={!cartSize}
               type="button"
             >
-              {selectedSize ? "Add to Cart" : "Select a Size"}
+              {cartSize ? "Add to Cart" : "Select a Size"}
             </button>
           </div>
         </div>

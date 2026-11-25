@@ -59,8 +59,11 @@ function Wishlist() {
           </div>
         ) : (
           <>
-            <p className="wishlist-page__count">
-              Total Wishlist Items: {wishlistProducts.length}
+            <p 
+              className="wishlist-page__count"
+              aria-live="polite"
+              >
+                  Total Wishlist Items: {wishlistProducts.length}
             </p>
 
             <div className="wishlist-page__grid">
@@ -92,11 +95,12 @@ function Wishlist() {
                     </Link>
 
                     <button
-                      type="button"
-                      className="wishlist-card__remove"
-                      onClick={() => removeFromWishlist(product.id)}
+                        type="button"
+                        className="wishlist-card__remove"
+                        onClick={() => removeFromWishlist(product.id)}
+                        aria-label={`Remove ${product.name} from wishlist`}
                     >
-                      Remove
+                        Remove
                     </button>
                   </div>
                 </article>

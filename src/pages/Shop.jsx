@@ -5,19 +5,69 @@ import products from "../data/products";
 import WishlistButton from "../components/WishlistButton";
 import "./Shop.css";
 
-function Shop() {
-  const [searchParams] = useSearchParams();
+function ProductImage({ product }) {
+  const [imageError, setImageError] = useState(false);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState(
-    searchParams.get("category") || "all"
+  return (
+    <Link to={`/product/${product.id}`}
+    aria-label={`View ${product.name} details`}
+    >
+      {imageError ? (
+        <div
+          className="shop__image-placeholder"
+          role="img"
+          aria-label={`${product.name} image unavailable`}
+        >
+          RISHORA
+        </div>
+      ) : (
+        <img
+          src={product.image}
+          alt={product.name}
+          onError={() => setImageError(true)}
+        />
+      )}
+    </Link>
   );
+}
+
+function Shop() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const searchTerm = searchParams.get("search") || "";
+  const selectedCategory =
+    searchParams.get("category") || "all";
+
   const [sortOrder, setSortOrder] = useState("default");
+
+  function updateSearch(value) {
+    const updatedParams = new URLSearchParams(searchParams);
+
+    if (value.trim()) {
+      updatedParams.set("search", value);
+    } else {
+      updatedParams.delete("search");
+    }
+
+    setSearchParams(updatedParams, { replace: true });
+  }
+
+  function updateCategory(category) {
+    const updatedParams = new URLSearchParams(searchParams);
+
+    if (category === "all") {
+      updatedParams.delete("category");
+    } else {
+      updatedParams.set("category", category);
+    }
+
+    setSearchParams(updatedParams);
+  }
 
   let filteredProducts = products.filter((product) => {
     const matchesSearch = product.name
       .toLowerCase()
-      .includes(searchTerm.toLowerCase());
+      .includes(searchTerm.trim().toLowerCase());
 
     const matchesCategory =
       selectedCategory === "all" ||
@@ -50,7 +100,9 @@ function Shop() {
       <div className="shop__container">
         <div className="shop__heading">
           <p className="shop__eyebrow">The RISHORA Edit</p>
+
           <h1 className="shop__title">Our Collection</h1>
+
           <p className="shop__subtitle">
             Explore timeless fashion pieces made for every occasion.
           </p>
@@ -59,17 +111,17 @@ function Shop() {
         <div className="shop__toolbar">
           <input
             className="shop__search"
-            type="text"
+            type="search"
             placeholder="Search products..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(event) => updateSearch(event.target.value)}
             aria-label="Search products"
           />
 
           <select
             className="shop__sort"
             value={sortOrder}
-            onChange={(e) => setSortOrder(e.target.value)}
+            onChange={(event) => setSortOrder(event.target.value)}
             aria-label="Sort products"
           >
             <option value="default">Sort By</option>
@@ -78,7 +130,7 @@ function Shop() {
           </select>
         </div>
 
-        <div className="shop__filters">
+        <div className="shop__filters" role="group" aria-label="Product categories">
           {categories.map((category) => (
             <button
               key={category.value}
@@ -88,7 +140,7 @@ function Shop() {
                   ? "shop__filter-button--active"
                   : ""
               }`}
-              onClick={() => setSelectedCategory(category.value)}
+              onClick={() => updateCategory(category.value)}
               aria-pressed={selectedCategory === category.value}
             >
               {category.label}
@@ -98,7 +150,7 @@ function Shop() {
 
         <div className="shop__results">
           <p>Our Products</p>
-          <p>Total Products: {filteredProducts.length}</p>
+          <p aria-live="polite" aria-atomic="true">Total Products: {filteredProducts.length}</p>
         </div>
 
         <div className="shop__grid">
@@ -106,15 +158,8 @@ function Shop() {
             filteredProducts.map((product) => (
               <article className="shop__product" key={product.id}>
                 <div className="shop__product-image">
-                    <Link to={`/product/${product.id}`}>
-                        <img
-                            src={product.image}
-                            alt={product.name}
-                            onError={(e) => {
-                            e.currentTarget.style.display = "none";
-                          }}
-                        />
-                    </Link>
+                  <ProductImage product={product} />
+
                   <WishlistButton productId={product.id} />
                 </div>
 
@@ -123,7 +168,8 @@ function Shop() {
                 </h2>
 
                 <p className="shop__product-price">
-                  ₹{product.price.toLocaleString("en-IN")}
+                    <span className="sr-only">Price: </span>
+                     ₹{product.price.toLocaleString("en-IN")}
                 </p>
 
                 <Link

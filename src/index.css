@@ -11,6 +11,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Global Styles */
 body {
   font-family: Arial, sans-serif;
@@ -18,9 +30,9 @@ body {
   color: #493326;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Form Elements */
 button,
 input,
 textarea,
@@ -29,7 +41,11 @@ select {
 }
 
 button {
-  cursor: pointer;
+  color: inherit;
+}
+
+textarea {
+  resize: vertical;
 }
 
 /* Links */
@@ -52,6 +68,19 @@ img {
 
 /* Keyboard Accessibility */
 :focus-visible {
-  outline: 2px solid #a47755;
+  outline: 2px solid #806044;
   outline-offset: 3px;
+}
+
+/* Screen-reader-only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

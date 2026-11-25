@@ -7,12 +7,15 @@ import {
   Menu,
   X,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const navigate = useNavigate();
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -21,26 +24,42 @@ function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
+  function handleSearch(event) {
+    event.preventDefault();
+
+    navigate(
+      `/shop?search=${encodeURIComponent(searchTerm.trim())}`
+    );
+
+    setSearchOpen(false);
+    setSearchTerm("");
+  }
+
   return (
     <header className="navbar">
       <div className="navbar__container">
-
         <div className="navbar__main">
-
           <button
             className="navbar__menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
+            onClick={() => { 
+              setMenuOpen((previous) => !previous); 
+              setSearchOpen(false);
+            }}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            type="button"
           >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+            {menuOpen ? ( <X size={23} aria-hidden="true" /> ) : ( <Menu size={23} aria-hidden="true" /> )}
           </button>
 
           <Link to="/" className="navbar__logo">
             RISHORA
           </Link>
 
-          <nav className="navbar__links navbar__desktop-links">
+          <nav
+            className="navbar__links navbar__desktop-links"
+            aria-label="Main navigation"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -55,11 +74,15 @@ function Navbar() {
           <div className="navbar__actions">
             <button
               className="navbar__icon-button"
-              onClick={() => setSearchOpen(!searchOpen)}
-              aria-label="Toggle search"
+              onClick={() => {
+              setSearchOpen((previous) => !previous);
+              setMenuOpen(false);
+            }}
+              aria-label={searchOpen ? "Close search" : "Open search"}
               aria-expanded={searchOpen}
+              type="button"
             >
-              <Search size={19} strokeWidth={1.5} />
+              <Search size={19} strokeWidth={1.5} aria-hidden="true" />
             </button>
 
             <Link
@@ -67,7 +90,7 @@ function Navbar() {
               className="navbar__icon-link"
               aria-label="Wishlist"
             >
-              <Heart size={19} strokeWidth={1.5} />
+              <Heart size={19} strokeWidth={1.5} aria-hidden="true" />
             </Link>
 
             <Link
@@ -75,23 +98,35 @@ function Navbar() {
               className="navbar__icon-link"
               aria-label="Shopping bag"
             >
-              <ShoppingBag size={19} strokeWidth={1.5} />
+              <ShoppingBag size={19} strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
-
         </div>
 
         {searchOpen && (
-          <div className="navbar__search">
+          <form
+            id="navbar-search"
+            className="navbar__search"
+            role="search"
+            onSubmit={handleSearch}
+          >
             <input
-              type="text"
+              type="search"
               placeholder="Search your favourite styles..."
+              aria-label="Search products"
+              value={searchTerm}
+              onChange={(event) =>
+                setSearchTerm(event.target.value)
+              }
             />
-          </div>
+          </form>
         )}
 
         {menuOpen && (
-          <nav className="navbar__mobile-links">
+          <nav
+            className="navbar__mobile-links"
+            aria-label="Mobile navigation"
+          >
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -104,7 +139,6 @@ function Navbar() {
             ))}
           </nav>
         )}
-
       </div>
     </header>
   );

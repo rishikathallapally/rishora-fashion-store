@@ -4,13 +4,14 @@ import "./AnnouncementBar.css";
 
 function AnnouncementBar() {
   return (
-    <div className="announcement-bar">
+    <div className="announcement-bar" role="region" aria-label="Store announcement">
       <div className="announcement-bar__content">
 
         <Sparkles
           className="announcement-bar__icon"
           size={15}
           strokeWidth={1.3}
+          aria-hidden="true"
         />
 
         <p className="announcement-bar__text">

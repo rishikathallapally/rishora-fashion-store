@@ -17,7 +17,7 @@
 }
 
 .shop__eyebrow {
-  color: #a47755;
+  color: #806044;
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -65,6 +65,7 @@
 
 .shop__search::placeholder {
   color: #a99a8d;
+  opacity: 1;
 }
 
 /* Category filters */
@@ -112,7 +113,7 @@
 .shop__sort:focus-visible,
 .shop__filter-button:focus-visible,
 .shop__search:focus-visible {
-  outline: 2px solid #a47755;
+  outline: 2px solid #806044;
   outline-offset: 3px;
 }
 
@@ -168,8 +169,16 @@
   transition: transform 0.6s ease;
 }
 
-.shop__product:hover .shop__product-image img {
-  transform: scale(1.04);
+.shop__product-link:focus-visible,
+.shop__product-image > a:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shop__product:hover .shop__product-image img {
+    transform: scale(1.04);
+  }
 }
 
 .shop__image-placeholder {
@@ -178,10 +187,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a47755;
+  background-color: #e9dfd3;
+  color: #806044;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 17px;
   letter-spacing: 4px;
+  text-align: center;
+  padding: 15px;
+}
+
+.shop__product-image > a {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .shop__product-name {
@@ -191,6 +209,7 @@
   font-weight: 400;
   line-height: 1.4;
   margin-bottom: 9px;
+  overflow-wrap: anywhere;
 }
 
 .shop__product-price {
@@ -213,7 +232,7 @@
 }
 
 .shop__product-link:hover {
-  color: #a47755;
+  color: #806044;
 }
 
 .shop__empty {
@@ -302,6 +321,25 @@
     align-self: flex-start;
     margin-top: auto;
     font-size: 9px;
+  }
+
+  .shop {
+  padding: 55px 20px 70px;
+  }
+
+  .shop__toolbar {
+  gap: 10px;
+  }
+
+  .shop__search {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  }
+
+  .shop__sort {
+  flex-shrink: 0;
+  max-width: 42%;
   }
 }
 

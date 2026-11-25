@@ -15,7 +15,7 @@ function Hero() {
         <h1 className="hero__title">
           Elegance That
           <br />
-          Speaks For You
+          Speaks for You
         </h1>
 
         <p className="hero__description">
@@ -26,7 +26,7 @@ function Hero() {
 
         <Link to="/shop" className="hero__button">
           Shop Collection
-          <ArrowRight size={16} />
+          <ArrowRight size={16} aria-hidden="true" />
         </Link>
 
         <p className="hero__tagline">
@@ -37,7 +37,7 @@ function Hero() {
       <div className="hero__image-wrap">
         <img
           src="/images/hero-fashion.jpg"
-          alt="RISHORA fashion campaign"
+          alt="Model wearing an elegant beige outfit"
           className="hero__image"
         />
       </div>

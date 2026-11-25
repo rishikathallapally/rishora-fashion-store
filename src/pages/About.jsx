@@ -1,4 +1,4 @@
-
+import { Link } from "react-router-dom";
 import "./About.css";
 
 function About() {
@@ -23,9 +23,9 @@ function About() {
               to make you feel confident, comfortable, and beautiful.
             </p>
 
-            <a href="/shop" className="about-hero__link">
-              DISCOVER OUR COLLECTION <span>↗</span>
-            </a>
+            <Link to="/shop" className="about-hero__link">
+                DISCOVER OUR COLLECTION <span aria-hidden="true">↗</span>
+            </Link>
           </div>
 
           <div className="about-hero__right">
@@ -87,7 +87,7 @@ function About() {
                 To make elegant and versatile fashion accessible
                 through carefully curated collections.
               </p>
-              <span className="about-section__symbol">✳</span>
+              <span className="about-section__symbol" aria-hidden="true">✳</span>
             </article>
 
             <article className="about-section about-section--vision">
@@ -98,7 +98,7 @@ function About() {
                 To inspire confidence and self-expression
                 through fashion that goes beyond trends.
               </p>
-              <span className="about-section__symbol">✧</span>
+              <span className="about-section__symbol" aria-hidden="true">✧</span>
             </article>
           </div>
         </section>
@@ -124,22 +124,22 @@ function About() {
             <li>
               <span>01</span>
               <p>Timeless and versatile styles</p>
-              <span>↗</span>
+              <span aria-hidden="true">↗</span>
             </li>
             <li>
               <span>02</span>
               <p>Thoughtfully curated collections</p>
-              <span>↗</span>
+              <span aria-hidden="true">↗</span>
             </li>
             <li>
               <span>03</span>
               <p>Fashion for different occasions</p>
-              <span>↗</span>
+              <span aria-hidden="true">↗</span>
             </li>
             <li>
               <span>04</span>
               <p>A simple and enjoyable shopping experience</p>
-              <span>↗</span>
+              <span aria-hidden="true">↗</span>
             </li>
           </ul>
         </section>
@@ -147,7 +147,7 @@ function About() {
         <section className="about-closing">
           <p>YOUR STYLE. YOUR STORY.</p>
           <h2>Be effortlessly <em>you.</em></h2>
-          <a href="/shop">EXPLORE RISHORA <span>↗</span></a>
+          <Link to="/shop">EXPLORE RISHORA <span aria-hidden="true">↗</span></Link>
         </section>
       </div>
     </main>

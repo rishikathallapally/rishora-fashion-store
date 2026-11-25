@@ -24,13 +24,13 @@ function Cart() {
 
   function decreaseQuantity(productId, size) {
     setCart((previousCart) =>
-      previousCart
-        .map((item) =>
-          item.id === productId && item.size === size
-            ? { ...item, quantity: item.quantity - 1 }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+      previousCart.map((item) =>
+        item.id === productId &&
+        item.size === size &&
+        item.quantity > 1
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
+      )
     );
   }
 
@@ -112,25 +112,32 @@ function Cart() {
                     </p>
 
                     <div className="cart-item__bottom">
-                      <div className="cart-item__quantity">
+                      <div
+                        className="cart-item__quantity"
+                        role="group"
+                        aria-label={`Quantity for ${item.name}`}
+                      >
                         <button
                           type="button"
                           onClick={() =>
                             decreaseQuantity(item.id, item.size)
                           }
-                          aria-label="Decrease quantity"
+                          disabled={item.quantity <= 1}
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           −
                         </button>
 
-                        <span>{item.quantity}</span>
+                        <span aria-live="polite">
+                          {item.quantity}
+                        </span>
 
                         <button
                           type="button"
                           onClick={() =>
                             increaseQuantity(item.id, item.size)
                           }
-                          aria-label="Increase quantity"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           +
                         </button>
@@ -142,6 +149,7 @@ function Cart() {
                         onClick={() =>
                           removeFromCart(item.id, item.size)
                         }
+                        aria-label={`Remove ${item.name} from cart`}
                       >
                         Remove
                       </button>

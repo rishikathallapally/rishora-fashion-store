@@ -46,7 +46,7 @@
 }
 
 .navbar__link:hover {
-  color: #a47755;
+  color: #806044;;
 }
 
 .navbar__actions {
@@ -92,8 +92,21 @@
   border-color: #493326;
 }
 
+.navbar__search input:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 3px;
+}
+
 .navbar__mobile-links {
   display: none;
+}
+
+/* Keyboard Accessibility */
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
 @media (max-width: 1023px) {
@@ -142,5 +155,25 @@
   .navbar__actions svg {
     width: 18px;
     height: 18px;
+  }
+
+  .navbar__main {
+  gap: 12px;
+  }
+
+  .navbar__logo {
+  font-size: 21px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  }
+
+  .navbar__actions {
+  gap: 8px;
+  }
+
+  .navbar__icon-button,
+  .navbar__icon-link,
+  .navbar__menu-button {
+  padding: 3px;
   }
 }

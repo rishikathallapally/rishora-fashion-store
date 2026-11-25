@@ -26,7 +26,7 @@ function Footer() {
             <a
               href="https://www.youtube.com/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               YouTube
             </a>
@@ -35,22 +35,28 @@ function Footer() {
 
         <div>
           <h3 className="footer__heading">Quick Links</h3>
-          <ul className="footer__links">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/shop">Shop</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-          </ul>
-        </div>
+
+          <nav aria-label="Footer quick links">
+               <ul className="footer__links">
+                  <li><Link to="/">Home</Link></li>
+                  <li><Link to="/shop">Shop</Link></li>
+                  <li><Link to="/about">About Us</Link></li>
+                  <li><Link to="/contact">Contact</Link></li>
+               </ul>
+          </nav>
+       </div>
 
         <div>
           <h3 className="footer__heading">Customer Service</h3>
-          <ul className="footer__links">
-            <li><Link to="/wishlist">My Wishlist</Link></li>
-            <li><Link to="/cart">Shopping Cart</Link></li>
-            <li><Link to="/contact">Help & Support</Link></li>
-          </ul>
-        </div>
+
+          <nav aria-label="Customer service links">
+            <ul className="footer__links">
+              <li><Link to="/wishlist">My Wishlist</Link></li>
+              <li><Link to="/cart">Shopping Cart</Link></li>
+              <li><Link to="/contact">Help & Support</Link></li>
+           </ul>
+          </nav>
+       </div>
 
         <div className="footer__contact">
           <h3 className="footer__heading">Get In Touch</h3>

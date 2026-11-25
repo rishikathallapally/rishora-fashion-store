@@ -22,7 +22,7 @@
 }
 
 .product-details__back:hover {
-  color: #a47755;
+  color: #806044;
 }
 
 .product-details__layout {
@@ -51,7 +51,7 @@
 }
 
 .product-details__eyebrow {
-  color: #a47755;
+  color: #806044;
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -65,6 +65,7 @@
   font-weight: 400;
   line-height: 1.2;
   margin-bottom: 20px;
+  overflow-wrap: anywhere;
 }
 
 .product-details__price {
@@ -97,7 +98,10 @@
   transition: color 0.3s ease;
 }
 
-.product-details__wishlist:hover,
+.product-details__wishlist:hover {
+  color: #a34b4b;
+}
+
 .product-details__wishlist--active {
   color: #a34b4b;
 }
@@ -159,6 +163,19 @@
   cursor: pointer;
 }
 
+.product-details__quantity-control button {
+  transition: background-color 0.2s ease;
+}
+
+.product-details__quantity-control button:hover:not(:disabled) {
+  background-color: #e9dfd3;
+}
+
+.product-details__quantity-control button:disabled {
+  color: #a99a8d;
+  cursor: not-allowed;
+}
+
 .product-details__quantity-control span {
   min-width: 35px;
   text-align: center;
@@ -180,8 +197,8 @@
 }
 
 .product-details__cart-button:hover:not(:disabled) {
-  background-color: #a47755;
-  border-color: #a47755;
+  background-color: #806044;
+  border-color: #806044;
 }
 
 .product-details__cart-button:disabled {
@@ -204,6 +221,12 @@
 
 .product-details__not-found a {
   color: #a47755;
+}
+
+.product-details a:focus-visible,
+.product-details button:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 4px;
 }
 
 @media (max-width: 850px) {
