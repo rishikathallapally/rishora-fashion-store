@@ -14,7 +14,7 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/rishora-fashion-store/">
       <AnnouncementBar />
       <Navbar />
 

@@ -6,7 +6,7 @@ const products = [
     category: "women",
     price: 2499,
     description: "A timeless tailored blazer for effortless elegance.",
-    image: "/images/beige-blazer.jpg",
+    image: "images/beige-blazer.jpg",
     featured: true,
   },
   {
@@ -15,7 +15,7 @@ const products = [
     category: "women",
     price: 1899,
     description: "A beautiful dress for everyday sophistication.",
-    image: "/images/summer-dress.jpg",
+    image: "images/summer-dress.jpg",
     featured: true,
   },
   {
@@ -24,7 +24,7 @@ const products = [
     category: "men",
     price: 1499,
     description: "A versatile wardrobe essential.",
-    image: "/images/white-shirt.jpg",
+    image: "images/white-shirt.jpg",
     featured: true,
   },
   {
@@ -33,7 +33,7 @@ const products = [
     category: "accessories",
     price: 2199,
     description: "A stylish handbag for your everyday essentials.",
-    image: "/images/leather-handbag.jpg",
+    image: "images/leather-handbag.jpg",
     featured: true,
   },
   {
@@ -42,7 +42,7 @@ const products = [
     category: "men",
     price: 1699,
     description: "Comfortable linen trousers with a modern fit.",
-    image: "/images/linen-trousers.jpg",
+    image: "images/linen-trousers.jpg",
     featured: false,
   },
   {
@@ -51,7 +51,7 @@ const products = [
     category: "accessories",
     price: 999,
     description: "A delicate finishing touch for any outfit.",
-    image: "/images/gold-necklace.jpg",
+    image: "images/gold-necklace.jpg",
     featured: false,
   },
 
@@ -61,7 +61,7 @@ const products = [
     category: "women",
     price: 1799,
     description: "A graceful satin blouse for elegant everyday styling.",
-    image: "/images/satin-blouse.jpg",
+    image: "images/satin-blouse.jpg",
     featured: false,
   },
   {
@@ -70,7 +70,7 @@ const products = [
     category: "women",
     price: 1999,
     description: "A flattering wide-leg fit for effortless everyday style.",
-    image: "/images/wide-leg-jeans.jpg",
+    image: "images/wide-leg-jeans.jpg",
     featured: false,
   },
   {
@@ -79,7 +79,7 @@ const products = [
     category: "men",
     price: 1899,
     description: "Smart tailored trousers for a polished look.",
-    image: "/images/tailored-trousers.jpg",
+    image: "images/tailored-trousers.jpg",
     featured: false,
   },
   {
@@ -88,7 +88,7 @@ const products = [
     category: "men",
     price: 1299,
     description: "A versatile polo shirt with a clean, timeless design.",
-    image: "/images/polo-shirt.jpg",
+    image: "images/polo-shirt.jpg",
     featured: false,
   },
   {
@@ -97,7 +97,7 @@ const products = [
     category: "accessories",
     price: 2399,
     description: "A sophisticated shoulder bag for everyday essentials.",
-    image: "/images/shoulder-bag.jpg",
+    image: "images/shoulder-bag.jpg",
     featured: false,
   },
   {
@@ -106,7 +106,7 @@ const products = [
     category: "accessories",
     price: 1199,
     description: "Chic sunglasses that complete any outfit.",
-    image: "/images/sunglasses.jpg",
+    image: "images/sunglasses.jpg",
     featured: false,
   },
     {
@@ -115,7 +115,7 @@ const products = [
     category: "women",
     price: 2299,
     description: "A feminine floral dress for effortless everyday elegance.",
-    image: "/images/floral-midi-dress.jpg",
+    image: "images/floral-midi-dress.jpg",
     featured: false,
   },
   {
@@ -124,7 +124,7 @@ const products = [
     category: "women",
     price: 2799,
     description: "A relaxed matching set with a refined minimalist look.",
-    image: "/images/linen-coord-set.jpg",
+    image: "images/linen-coord-set.jpg",
     featured: false,
   },
   {
@@ -133,7 +133,7 @@ const products = [
     category: "men",
     price: 1599,
     description: "A relaxed cotton shirt for effortless everyday wear.",
-    image: "/images/oversized-cotton-shirt.jpg",
+    image: "images/oversized-cotton-shirt.jpg",
     featured: true,
   },
   {
@@ -142,7 +142,7 @@ const products = [
     category: "men",
     price: 2499,
     description: "A timeless denim layer for casual styling.",
-    image: "/images/denim-jacket.jpg",
+    image: "images/denim-jacket.jpg",
     featured: false,
   },
   {
@@ -151,7 +151,7 @@ const products = [
     category: "accessories",
     price: 1999,
     description: "A chic compact handbag for day-to-evening styling.",
-    image: "/images/quilted-mini-handbag.jpg",
+    image: "images/quilted-mini-handbag.jpg",
     featured: true,
   },
   {
@@ -160,7 +160,7 @@ const products = [
     category: "accessories",
     price: 899,
     description: "A timeless accessory with a clean, polished finish.",
-    image: "/images/leather-belt.jpg",
+    image: "images/leather-belt.jpg",
     featured: false,
   },
   {
@@ -169,7 +169,7 @@ const products = [
     category: "women",
     price: 1199,
     description: "A versatile knit top for simple, elegant styling.",
-    image: "/images/ribbed-knit-top.jpg",
+    image: "images/ribbed-knit-top.jpg",
     featured: false,
   },
   {
@@ -178,7 +178,7 @@ const products = [
     category: "women",
     price: 1699,
     description: "A graceful pleated skirt that moves beautifully.",
-    image: "/images/pleated-midi-skirt.jpg",
+    image: "images/pleated-midi-skirt.jpg",
     featured: false,
   },
   
@@ -188,7 +188,7 @@ const products = [
     category: "men",
     price: 1799,
     description: "A refined textured shirt for smart casual outfits.",
-    image: "/images/textured-casual-shirt.jpg",
+    image: "images/textured-casual-shirt.jpg",
     featured: false,
   },
   {
@@ -197,7 +197,7 @@ const products = [
     category: "men",
     price: 1899,
     description: "Modern chinos designed for comfort and versatility.",
-    image: "/images/slim-fit-chinos.jpg",
+    image: "images/slim-fit-chinos.jpg",
     featured: false,
   },
   {
@@ -206,7 +206,7 @@ const products = [
     category: "accessories",
     price: 799,
     description: "Minimal gold hoops for an elegant finishing touch.",
-    image: "/images/gold-hoop-earrings.jpg",
+    image: "images/gold-hoop-earrings.jpg",
     featured: false,
   },
   {
@@ -215,7 +215,7 @@ const products = [
     category: "accessories",
     price: 1799,
     description: "A spacious everyday tote with a minimalist design.",
-    image: "/images/everyday-tote.jpg",
+    image: "images/everyday-tote.jpg",
     featured: false,
   },
 
@@ -225,7 +225,7 @@ const products = [
     category: "women",
     price: 1399,
     description: "A delicate wrap top for effortless feminine styling.",
-    image: "/images/floral-wrap-top.jpg",
+    image: "images/floral-wrap-top.jpg",
     featured: false,
   },
   {
@@ -234,7 +234,7 @@ const products = [
     category: "women",
     price: 2499,
     description: "An elegant maxi dress for timeless occasions.",
-    image: "/images/black-maxi-dress.jpg",
+    image: "images/black-maxi-dress.jpg",
     featured: false,
   },
   {
@@ -243,7 +243,7 @@ const products = [
     category: "men",
     price: 999,
     description: "A clean everyday essential with a comfortable fit.",
-    image: "/images/black-tshirt.jpg",
+    image: "images/black-tshirt.jpg",
     featured: false,
   },
   {
@@ -252,7 +252,7 @@ const products = [
     category: "men",
     price: 1299,
     description: "Lightweight linen shorts for relaxed warm-weather styling.",
-    image: "/images/linen-shorts.jpg",
+    image: "images/linen-shorts.jpg",
     featured: false,
   },
   {
@@ -261,7 +261,7 @@ const products = [
     category: "accessories",
     price: 1899,
     description: "A compact leather bag for everyday essentials.",
-    image: "/images/leather-crossbody.jpg",
+    image: "images/leather-crossbody.jpg",
     featured: false,
   },
   {
@@ -270,7 +270,7 @@ const products = [
     category: "accessories",
     price: 999,
     description: "Elegant pearl earrings for a delicate finishing touch.",
-    image: "/images/pearl-drop-earrings.jpg",
+    image: "images/pearl-drop-earrings.jpg",
     featured: false,
   },
   {
@@ -279,7 +279,7 @@ const products = [
     category: "women",
     price: 1799,
     description: "Elegant tailored pants with a flattering modern fit.",
-    image: "/images/beige-tailored-pants.jpg",
+    image: "images/beige-tailored-pants.jpg",
     featured: false,
   },
   {
@@ -288,7 +288,7 @@ const products = [
     category: "women",
     price: 1899,
     description: "A soft knit cardigan for elegant layering.",
-    image: "/images/knit-cardigan.jpg",
+    image: "images/knit-cardigan.jpg",
     featured: false,
   },
   {
@@ -297,7 +297,7 @@ const products = [
     category: "men",
     price: 1799,
     description: "A comfortable sweatshirt with a timeless silhouette.",
-    image: "/images/navy-sweatshirt.jpg",
+    image: "images/navy-sweatshirt.jpg",
     featured: false,
   },
   {
@@ -306,7 +306,7 @@ const products = [
     category: "men",
     price: 1899,
     description: "A versatile overshirt for effortless layering.",
-    image: "/images/beige-overshirt.jpg",
+    image: "images/beige-overshirt.jpg",
     featured: false,
   },
   {
@@ -315,7 +315,7 @@ const products = [
     category: "accessories",
     price: 2499,
     description: "A timeless watch with a refined leather strap.",
-    image: "/images/leather-watch.jpg",
+    image: "images/leather-watch.jpg",
     featured: false,
   },
   {
@@ -324,7 +324,7 @@ const products = [
     category: "accessories",
     price: 2299,
     description: "A structured shoulder bag in a rich brown finish.",
-    image: "/images/brown-shoulder-bag.jpg",
+    image: "images/brown-shoulder-bag.jpg",
     featured: false,
   },
   {
@@ -333,7 +333,7 @@ const products = [
     category: "women",
     price: 1499,
     description: "A sophisticated satin top with a graceful neckline.",
-    image: "/images/satin-cowl-top.jpg",
+    image: "images/satin-cowl-top.jpg",
     featured: false,
   },
   {
@@ -342,7 +342,7 @@ const products = [
     category: "women",
     price: 1699,
     description: "A versatile denim skirt for relaxed everyday outfits.",
-    image: "/images/denim-midi-skirt.jpg",
+    image: "images/denim-midi-skirt.jpg",
     featured: false,
   },
   {
@@ -351,7 +351,7 @@ const products = [
     category: "men",
     price: 1999,
     description: "Sharp formal trousers for a polished appearance.",
-    image: "/images/black-formal-trousers.jpg",
+    image: "images/black-formal-trousers.jpg",
     featured: false,
   },
   {
@@ -360,7 +360,7 @@ const products = [
     category: "men",
     price: 1399,
     description: "A refined casual shirt with a clean button neckline.",
-    image: "/images/henley-shirt.jpg",
+    image: "images/henley-shirt.jpg",
     featured: false,
   },
   {
@@ -369,7 +369,7 @@ const products = [
     category: "accessories",
     price: 799,
     description: "A delicate set of rings for everyday styling.",
-    image: "/images/gold-ring-set.jpg",
+    image: "images/gold-ring-set.jpg",
     featured: false,
   },
   {
@@ -378,7 +378,7 @@ const products = [
     category: "accessories",
     price: 899,
     description: "A compact card holder with a minimalist design.",
-    image: "/images/leather-card-holder.jpg",
+    image: "images/leather-card-holder.jpg",
     featured: false,
   },
   {
@@ -387,7 +387,7 @@ const products = [
     category: "women",
     price: 1299,
     description: "A classic striped blouse for effortless everyday wear.",
-    image: "/images/striped-cotton-blouse.jpg",
+    image: "images/striped-cotton-blouse.jpg",
     featured: false,
   },
   {
@@ -396,7 +396,7 @@ const products = [
     category: "men",
     price: 2799,
     description: "A modern bomber jacket for elevated casual outfits.",
-    image: "/images/bomber-jacket.jpg",
+    image: "images/bomber-jacket.jpg",
     featured: false,
   },
   {
@@ -405,7 +405,7 @@ const products = [
     category: "accessories",
     price: 1099,
     description: "A versatile scarf that adds elegance to any outfit.",
-    image: "/images/elegant-silk-scarf.jpg",
+    image: "images/elegant-silk-scarf.jpg",
     featured: false,
   },
 

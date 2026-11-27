@@ -36,7 +36,7 @@ function Hero() {
 
       <div className="hero__image-wrap">
         <img
-          src="/images/hero-fashion.jpg"
+          src="images/hero-fashion.jpg"
           alt="Model wearing an elegant beige outfit"
           className="hero__image"
         />

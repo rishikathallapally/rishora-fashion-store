@@ -9,21 +9,21 @@ const collections = [
     name: "Women's Wear",
     subtitle: "Elegance in every detail",
     category: "women",
-    image: "/images/collection-women.jpg",
+    image: "images/collection-women.jpg",
   },
   {
     id: 2,
     name: "Men's Wear",
     subtitle: "Style beyond trends",
     category: "men",
-    image: "/images/collection-men.jpg",
+    image: "images/collection-men.jpg",
   },
   {
     id: 3,
     name: "Accessories",
     subtitle: "The perfect finishing touch",
     category: "accessories",
-    image: "/images/collection-accessories.jpg",
+    image: "images/collection-accessories.jpg",
   },
 ];
 
