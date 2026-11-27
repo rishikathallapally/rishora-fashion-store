@@ -130,8 +130,8 @@ rishora-fashion-store/
 ```
 
 ## Demo and Project Links
-- **Live Website:** Add your deployed website URL here.
-- **GitHub Repository:** Add your GitHub repository URL here.
+- **Live Website:** [click here](https://rishikathallapally.github.io/rishora-fashion-store/).
+- **GitHub Repository:** [click Here](https://github.com/rishikathallapally/rishora-fashion-store).
 
 ## Important Note
 RISHORA is a frontend demonstration project. It does not currently include a backend, database, real payment gateway, or actual order processing.
