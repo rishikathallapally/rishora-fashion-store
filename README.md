@@ -1,94 +1,95 @@
-# RISHORA — Fashion E-Commerce Website
-A modern, responsive fashion e-commerce website built with React. RISHORA offers a clean shopping experience with product browsing, category filtering, wishlists, cart management, and a demo checkout flow.
+# 🛍️ RISHORA — Fashion E-Commerce Website
 
-## Project Overview
-**RISHORA** is a frontend e-commerce project inspired by modern fashion boutique websites. It features a minimal design, warm neutral colors, elegant typography, and a responsive layout designed to work across desktop, tablet, and mobile devices.
-The project was built to practise React development, component-based architecture, state management, routing, and responsive UI development.
+A modern, responsive fashion e-commerce website built with **React, JavaScript, and CSS**. RISHORA delivers a seamless online shopping experience with product discovery, category filtering, wishlists, cart management, checkout, and order history.
 
-## Features
-### Shopping Experience
-- Browse a catalogue of 45 fashion products.
-- Explore Women, Men, and Accessories categories.
-- Search for products by name.
-- Filter products by category.
-- Sort products.
-- View individual product details.
-- Select clothing sizes and product quantities.
+## 🔗 Project Links
 
-### Wishlist
-- Add products to your wishlist.
-- Remove products from your wishlist.
-- Keep wishlist items saved using browser local storage.
+- 🌐 **Live Website:** [Visit RISHORA](https://rishikathallapally.github.io/rishora-fashion-store/)
+- 📁 **GitHub Repository:** [View Source Code](https://github.com/rishikathallapally/rishora-fashion-store)
+- 👩‍💻 **GitHub Profile:** [Rishika Thallapally](https://github.com/rishikathallapally)
 
-### Shopping Cart
-- Add products to the cart.
+---
+
+## ✨ Project Overview
+
+RISHORA is a frontend fashion e-commerce application inspired by modern online boutique stores. It features a minimal aesthetic, warm neutral color palette, elegant typography, and a responsive layout designed for desktop, tablet, and mobile devices.
+
+Users can explore fashion collections, search and filter products, manage wishlists and shopping carts, complete a demo checkout, and view their previously placed orders.
+
+## 🚀 Features
+
+### 🏠 Home Page
+- Modern hero section with a fashion-focused design.
+- Featured product collections.
+- Clear navigation and shopping calls to action.
+
+### 🛍️ Product Browsing
+- 45 products across Women, Men, and Accessories collections.
+- Dedicated shop page with category filtering.
+- Product search functionality.
+- Product sorting options.
+- Individual product detail pages.
+- Product size selection and quantity controls.
+
+### ❤️ Wishlist
+- Add and remove products from the wishlist.
+- Save wishlist items using browser localStorage.
+- Dedicated wishlist page to view saved products.
+
+### 🛒 Shopping Cart
+- Add products to the shopping cart.
 - Increase or decrease product quantities.
-- Remove products from the cart.
-- View item counts and automatically calculated totals.
-- Preserve cart items after refreshing the page.
+- Remove individual products.
+- Automatic price and total calculations.
+- Persistent cart data using localStorage.
 
-### Checkout
-- Enter customer and delivery information.
-- Validate required form fields.
-- Review the order summary.
-- Save demo order information in browser local storage.
+### 💳 Checkout
+- Dedicated checkout page.
+- Customer information form.
+- Form validation.
+- Order summary with pricing details.
+- Demo order placement functionality.
 
-### Additional Features
-- Responsive navigation and mobile menu.
-- Dedicated About and Contact pages.
-- Contact form validation.
-- Custom 404 error page.
+### 📦 Order History
+- View previously placed orders.
+- Display order IDs and order dates.
+- View customer and purchased product information.
+- Display product images, sizes, quantities, and order totals.
+- Retrieve saved orders from localStorage.
+
+### 📱 Responsive Design
 - Responsive layouts for mobile, tablet, and desktop.
-- Accessible form labels, button names, and keyboard focus styles.
+- Consistent shopping experience across different screen sizes.
+- Flexible layouts and optimized product grids.
 
-## Tech Stack
+### 📄 Additional Pages
+- About page.
+- Contact page with form validation.
+- Custom 404 Not Found page.
+- Client-side navigation using React Router.
+
+---
+
+## 🧰 Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| React | Building the user interface |
-| JavaScript | Application functionality |
-| HTML5 | Page structure |
-| CSS3 | Styling and responsive layouts |
+| React | Building reusable UI components |
+| JavaScript (ES6+) | Application logic and interactivity |
+| HTML5 | Semantic page structure |
+| CSS3 | Styling, layouts, and responsive design |
 | React Router | Client-side navigation |
-| Lucide React | Icons |
-| Vite | Development server and build tool |
-| Local Storage | Saving cart, wishlist, and demo orders |
+| Lucide React | Interface icons |
+| localStorage | Persisting cart, wishlist, and order data |
+| Vite | Development server and production build |
+| ESLint | Code quality and linting |
 | Git & GitHub | Version control and source code management |
+| GitHub Pages | Website deployment |
 
-## Getting Started
-Follow these steps to run the project locally.
+---
 
-### 1. Clone the repository
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
+## 📂 Project Structure
 
-### 2. Open the project folder
-```bash
-cd rishora-fashion-store
-```
-
-### 3. Install dependencies
-```bash
-npm install
-```
-
-### 4. Start the development server
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal to view the website.
-
-## Available Scripts
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Creates a production build |
-| `npm run preview` | Previews the production build locally |
-| `npm run lint` | Checks the code using ESLint |
-
-## Project Structure
 ```text
 rishora-fashion-store/
 │
@@ -97,61 +98,126 @@ rishora-fashion-store/
 │
 ├── src/
 │   ├── components/
-│   │   ├── AnnouncementBar.jsx
-│   │   ├── FeaturedCollections.jsx
-│   │   ├── FeaturedProducts.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Hero.jsx
 │   │   ├── Navbar.jsx
-│   │   └── WishlistButton.jsx
+│   │   └── ...
 │   │
 │   ├── data/
 │   │   └── products.js
 │   │
 │   ├── pages/
-│   │   ├── About.jsx
+│   │   ├── Home.jsx
+│   │   ├── Shop.jsx
+│   │   ├── ProductDetails.jsx
+│   │   ├── Wishlist.jsx
 │   │   ├── Cart.jsx
 │   │   ├── Checkout.jsx
+│   │   ├── OrderHistory.jsx
+│   │   ├── About.jsx
 │   │   ├── Contact.jsx
-│   │   ├── Home.jsx
-│   │   ├── NotFound.jsx
-│   │   ├── ProductDetails.jsx
-│   │   ├── Shop.jsx
-│   │   └── Wishlist.jsx
+│   │   └── NotFound.jsx
 │   │
 │   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
+│   ├── main.jsx
+│   └── index.css
 │
 ├── index.html
 ├── package.json
 └── README.md
 ```
 
-## Demo and Project Links
-- **Live Website:** [click here](https://rishikathallapally.github.io/rishora-fashion-store/).
-- **GitHub Repository:** [click Here](https://github.com/rishikathallapally/rishora-fashion-store).
+---
 
-## Important Note
-RISHORA is a frontend demonstration project. It does not currently include a backend, database, real payment gateway, or actual order processing.
-Cart items, wishlist items, and demo order information are stored in the browser using Local Storage. The contact form does not send real emails.
+## ⚙️ Installation & Setup
 
-## What I Learned
-Through this project, I practised:
-- Building reusable React components.
-- Managing state with React Hooks.
-- Implementing client-side routing.
-- Working with arrays and objects in JavaScript.
-- Using browser Local Storage.
-- Creating responsive layouts with CSS.
-- Implementing search, filtering, and sorting.
-- Validating forms and handling user input.
-- Debugging and testing frontend functionality.
-- Using Git and GitHub for version control.
+Follow these steps to run the project locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/rishikathallapally/rishora-fashion-store.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd rishora-fashion-store
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
 
 ---
 
-**Built with React, JavaScript, and CSS.**
+## 📜 Available Scripts
 
-*RISHORA — Style that speaks for you.*
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates an optimized production build |
+| `npm run preview` | Previews the production build |
+| `npm run lint` | Runs ESLint checks |
+| `npm run deploy` | Builds and deploys the application to GitHub Pages |
+
+---
+
+## 💾 Data Storage
+
+RISHORA uses the browser's **localStorage** to persist:
+
+- Shopping cart items.
+- Wishlist products.
+- Previously placed orders.
+
+This allows shopping data to remain available after refreshing the page in the same browser.
+
+**Note:** RISHORA is a frontend demonstration project. Checkout does not process real payments or create actual shipping orders. Data is stored locally in the browser and is not synchronized across devices.
+
+---
+
+## 🌐 Deployment
+
+The application is deployed using **GitHub Pages**.
+
+The deployment configuration includes a fallback page to support refreshing nested React Router routes directly.
+
+---
+
+## 🎯 Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- Building reusable and maintainable React components.
+- Managing application state using React Hooks.
+- Implementing client-side routing with React Router.
+- Working with browser localStorage.
+- Developing interactive e-commerce functionalities.
+- Handling forms and user input validation.
+- Creating responsive layouts using CSS.
+- Organizing a multi-page React application.
+- Running ESLint checks and production builds.
+- Deploying a React application using GitHub Pages.
+
+---
+
+## 👩‍💻 Developer
+
+**Rishika Thallapally**
+
+Aspiring Frontend Developer
+
+**Technical Skills:** HTML5 | CSS3 | JavaScript | React
+
+---
+
+⭐ If you find this project interesting, feel free to explore the live website and source code!
