@@ -1,0 +1,266 @@
+.order-history {
+  min-height: 70vh;
+  padding: 75px 48px 100px;
+  background-color: #faf7f2;
+  color: #493326;
+}
+
+.order-history__container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.order-history__heading {
+  margin-bottom: 55px;
+  text-align: center;
+}
+
+.order-history__eyebrow {
+  margin-bottom: 17px;
+  color: #806044;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.order-history__title {
+  margin-bottom: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4vw, 50px);
+  font-weight: 400;
+}
+
+.order-history__subtitle {
+  color: #79685c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.order-history__count {
+  margin-bottom: 22px;
+  color: #79685c;
+  font-size: 12px;
+}
+
+.order-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.order-card {
+  border: 1px solid #e9dfd3;
+  background-color: #fffdf9;
+}
+
+.order-card__header,
+.order-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 28px;
+  background-color: #f3ede4;
+}
+
+.order-card__label {
+  margin-bottom: 7px;
+  color: #806044;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.order-card__number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.order-card__date,
+.order-card__total {
+  text-align: right;
+}
+
+.order-card__date > p:last-child,
+.order-card__footer > div > p:last-child {
+  color: #493326;
+  font-size: 13px;
+}
+
+.order-card__items {
+  padding: 8px 28px;
+}
+
+.order-card__item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e9dfd3;
+}
+
+.order-card__item:last-child {
+  border-bottom: none;
+}
+
+.order-card__image {
+  flex-shrink: 0;
+  width: 76px;
+  height: 96px;
+  overflow: hidden;
+  background-color: #e9dfd3;
+}
+
+.order-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.order-card__details {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-card__details h3 {
+  margin-bottom: 9px;
+  color: #493326;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.order-card__details p {
+  margin-top: 5px;
+  color: #79685c;
+  font-size: 12px;
+}
+
+.order-card__price {
+  flex-shrink: 0;
+  color: #493326;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-card__footer {
+  border-top: 1px solid #e9dfd3;
+  background-color: transparent;
+}
+
+.order-card__total > p:last-child {
+  font-size: 17px !important;
+  font-weight: 600;
+}
+
+.order-history__empty {
+  padding: 75px 20px;
+  border: 1px solid #e9dfd3;
+  background-color: #f3ede4;
+  text-align: center;
+}
+
+.order-history__empty-title {
+  margin-bottom: 15px;
+  color: #493326;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.order-history__empty-text {
+  margin-bottom: 28px;
+  color: #79685c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.order-history__shop-button {
+  display: inline-block;
+  padding: 15px 27px;
+  background-color: #493326;
+  color: #faf7f2;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease;
+}
+
+.order-history__shop-button:hover {
+  background-color: #a47755;
+}
+
+.order-history a:focus-visible {
+  outline: 2px solid #806044;
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .order-history {
+    padding: 55px 20px 70px;
+  }
+
+  .order-history__heading {
+    margin-bottom: 38px;
+  }
+
+  .order-card__header,
+  .order-card__footer {
+    padding: 18px;
+  }
+
+  .order-card__items {
+    padding: 5px 18px;
+  }
+
+  .order-card__item {
+    gap: 13px;
+  }
+
+  .order-card__image {
+    width: 62px;
+    height: 82px;
+  }
+
+  .order-card__details h3 {
+    font-size: 15px;
+  }
+
+  .order-card__price {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .order-history {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .order-card__header,
+  .order-card__footer {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .order-card__items {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .order-card__item {
+    gap: 10px;
+  }
+
+  .order-card__image {
+    width: 54px;
+    height: 72px;
+  }
+
+  .order-card__details h3 {
+    font-size: 13px;
+  }
+}

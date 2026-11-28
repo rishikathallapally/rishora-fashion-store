@@ -20,6 +20,7 @@ function Navbar() {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
+    { name: "Order History", href: "/orders" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
   ];
