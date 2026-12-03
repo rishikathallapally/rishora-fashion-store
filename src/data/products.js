@@ -109,7 +109,7 @@ const products = [
     image: "images/sunglasses.jpg",
     featured: false,
   },
-    {
+  {
     id: 13,
     name: "Floral Midi Dress",
     category: "women",
@@ -408,8 +408,6 @@ const products = [
     image: "images/elegant-silk-scarf.jpg",
     featured: false,
   },
-
-
 ];
 
 export default products;

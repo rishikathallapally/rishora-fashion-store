@@ -1,22 +1,14 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import getStoredArray, { getValidCart } from "../utils/storage";
+import { getShippingCost } from "../utils/shipping";
 import "./Checkout.css";
 
 function Checkout() {
   const navigate = useNavigate();
 
-  const [cart] = useState(() => {
-  try {
-    const savedCart = JSON.parse(
-      localStorage.getItem("cart") || "[]"
-    );
-
-    return Array.isArray(savedCart) ? savedCart : [];
-  } catch {
-    return [];
-  }
-});
+  const [cart] = useState(getValidCart);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -27,81 +19,104 @@ function Checkout() {
     pincode: "",
   });
 
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
 
-  const total = cart.reduce(
+  const subtotal = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
+  const shipping = getShippingCost(subtotal);
+  const total = subtotal + shipping;
+
   function handleChange(e) {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const { name, value } = e.target;
+
+  setFormData((previousData) => ({
+    ...previousData,
+    [name]: value,
+  }));
+
+  setErrors((previousErrors) => {
+    const updatedErrors = { ...previousErrors };
+    delete updatedErrors[name];
+    return updatedErrors;
+  });
+
+  setFormError("");
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const validationErrors = {};
+
+  if (!formData.name.trim()) {
+    validationErrors.name = "Please enter your full name.";
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    if (cart.length === 0) {
-      setError("Your cart is empty.");
-      return;
-    }
-
-    if (
-      !formData.name.trim() ||
-      !formData.email.trim() ||
-      !formData.phone.trim() ||
-      !formData.address.trim() ||
-      !formData.city.trim() ||
-      !formData.pincode.trim()
-    ) {
-      setError("Please fill in all fields.");
-      return;
-    }
-
-    if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
-      setError("Please enter a valid email address.");
-      return;
-    }
-
-    if (!/^\d{10}$/.test(formData.phone)) {
-      setError("Please enter a valid 10-digit phone number.");
-      return;
-    }
-
-    if (!/^\d{6}$/.test(formData.pincode)) {
-      setError("Please enter a valid 6-digit PIN code.");
-      return;
-    }
-
-    const order = {
-      id: Date.now(),
-      customer: formData,
-      items: cart,
-      total,
-      date: new Date().toLocaleDateString("en-IN"),
-    };
-
-    const savedOrders = JSON.parse(
-      localStorage.getItem("orders") || "[]"
-    );
-
-    const previousOrders = Array.isArray(savedOrders)
-      ? savedOrders
-    : [];
-
-    localStorage.setItem(
-      "orders",
-      JSON.stringify([...previousOrders, order])
-    );
-
-    localStorage.removeItem("cart");
-
-    alert("Your order has been placed successfully!");
-    navigate("/");
+  if (!formData.email.trim()) {
+    validationErrors.email = "Please enter your email address.";
+  } else if (!/^\S+@\S+\.\S+$/.test(formData.email.trim())) {
+    validationErrors.email = "Please enter a valid email address.";
   }
+
+  if (!formData.phone.trim()) {
+    validationErrors.phone = "Please enter your phone number.";
+  } else if (!/^\d{10}$/.test(formData.phone.trim())) {
+    validationErrors.phone = "Please enter a valid 10-digit phone number.";
+  }
+
+  if (!formData.address.trim()) {
+    validationErrors.address = "Please enter your delivery address.";
+  }
+
+  if (!formData.city.trim()) {
+    validationErrors.city = "Please enter your city.";
+  }
+
+  if (!formData.pincode.trim()) {
+    validationErrors.pincode = "Please enter your PIN code.";
+  } else if (!/^\d{6}$/.test(formData.pincode.trim())) {
+    validationErrors.pincode = "Please enter a valid 6-digit PIN code.";
+  }
+
+  if (cart.length === 0) {
+    setFormError("Your cart is empty.");
+    setErrors({});
+    return;
+  }
+
+  setFormError("");
+  setErrors(validationErrors);
+
+  if (Object.keys(validationErrors).length > 0) {
+    return;
+  }
+
+  const order = {
+    id: Date.now(),
+    customer: formData,
+    items: cart,
+    subtotal,
+    shipping,
+    total,
+    date: new Date().toLocaleDateString("en-IN"),
+  };
+
+  const previousOrders = getStoredArray("orders");
+
+  localStorage.setItem(
+    "orders",
+    JSON.stringify([...previousOrders, order])
+  );
+
+  localStorage.removeItem("cart");
+
+  alert("Your order has been placed successfully!");
+  navigate("/");
+}
 
   return (
     <main className="checkout-page">
@@ -130,6 +145,7 @@ function Checkout() {
             <form
               className="checkout-form"
               onSubmit={handleSubmit}
+              noValidate
             >
               <h2 className="checkout-form__title">
                 Delivery Information
@@ -141,7 +157,7 @@ function Checkout() {
                     Full Name
                   </label>
                   <input
-                    className="checkout-form__input"
+                    className={`checkout-form__input ${errors.name ? "checkout-form__input--error" : ""}`}
                     id="name"
                     name="name"
                     type="text"
@@ -149,8 +165,16 @@ function Checkout() {
                     autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                     required
                   />
+
+                  {errors.name && (
+                    <p className="checkout-form__error" id="name-error">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div className="checkout-form__field">
@@ -158,7 +182,7 @@ function Checkout() {
                     Email Address
                   </label>
                   <input
-                    className="checkout-form__input"
+                    className={`checkout-form__input ${errors.email ? "checkout-form__input--error" : ""}`}
                     id="email"
                     name="email"
                     type="email"
@@ -166,8 +190,16 @@ function Checkout() {
                     autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     required
                   />
+
+                  {errors.email && (
+                    <p className="checkout-form__error" id="email-error">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="checkout-form__field">
@@ -175,7 +207,7 @@ function Checkout() {
                     Phone Number
                   </label>
                   <input
-                    className="checkout-form__input"
+                    className={`checkout-form__input ${errors.phone ? "checkout-form__input--error" : ""}`}
                     id="phone"
                     name="phone"
                     type="tel"
@@ -185,8 +217,16 @@ function Checkout() {
                     placeholder="10-digit phone number"
                     value={formData.phone}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? "phone-error" : undefined}
                     required
                   />
+
+                  {errors.phone && (
+                    <p className="checkout-form__error" id="phone-error">
+                      {errors.phone}
+                    </p>
+                  )}
                 </div>
 
                 <div className="checkout-form__field checkout-form__field--full">
@@ -194,15 +234,23 @@ function Checkout() {
                     Delivery Address
                   </label>
                   <textarea
-                    className="checkout-form__textarea"
+                    className={`checkout-form__textarea ${errors.address ? "checkout-form__textarea--error" : ""}`}
                     id="address"
                     name="address"
                     autoComplete="street-address"
                     placeholder="Enter your complete delivery address"
                     value={formData.address}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.address)}
+                    aria-describedby={errors.address ? "address-error" : undefined}
                     required
                   />
+
+                  {errors.address && (
+                    <p className="checkout-form__error" id="address-error">
+                      {errors.address}
+                    </p>
+                  )}
                 </div>
 
                 <div className="checkout-form__field">
@@ -210,7 +258,7 @@ function Checkout() {
                     City
                   </label>
                   <input
-                    className="checkout-form__input"
+                    className={`checkout-form__input ${errors.city ? "checkout-form__input--error" : ""}`}
                     id="city"
                     name="city"
                     type="text"
@@ -218,8 +266,16 @@ function Checkout() {
                     placeholder="Enter your city"
                     value={formData.city}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.city)}
+                    aria-describedby={errors.city ? "city-error" : undefined}
                     required
                   />
+
+                  {errors.city && (
+                    <p className="checkout-form__error" id="city-error">
+                      {errors.city}
+                    </p>
+                  )}
                 </div>
 
                 <div className="checkout-form__field">
@@ -227,7 +283,7 @@ function Checkout() {
                     PIN Code
                   </label>
                   <input
-                    className="checkout-form__input"
+                    className={`checkout-form__input ${errors.pincode ? "checkout-form__input--error" : ""}`}
                     id="pincode"
                     name="pincode"
                     type="text"
@@ -237,14 +293,22 @@ function Checkout() {
                     placeholder="6-digit PIN code"
                     value={formData.pincode}
                     onChange={handleChange}
+                    aria-invalid={Boolean(errors.pincode)}
+                    aria-describedby={errors.pincode ? "pincode-error" : undefined}
                     required
                   />
+
+                  {errors.pincode && (
+                    <p className="checkout-form__error" id="pincode-error">
+                      {errors.pincode}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              {error && (
+              {formError && (
                 <p className="checkout-form__error" role="alert">
-                  {error}
+                  {formError}
                 </p>
               )}
 
@@ -293,10 +357,24 @@ function Checkout() {
                 ))}
               </div>
 
-              <div className="checkout-summary__total">
-                <span>Total</span>
-                <span>₹{total.toLocaleString("en-IN")}</span>
+              <div className="checkout-summary__row">
+                <span>Subtotal</span>
+                <span>₹{subtotal.toLocaleString("en-IN")}</span>
               </div>
+
+              <div className="checkout-summary__row">
+                <span>Shipping</span>
+                <span>
+                  {shipping === 0
+                    ? "Free"
+                    : `₹${shipping.toLocaleString("en-IN")}`}
+                </span>
+                </div>
+
+                <div className="checkout-summary__total">
+                  <span>Total</span>
+                  <span>₹{total.toLocaleString("en-IN")}</span>
+               </div>
             </aside>
           </div>
         )}

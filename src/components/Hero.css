@@ -16,7 +16,7 @@
 }
 
 .hero__eyebrow {
-  color: #806044;;
+  color: #806044;
   font-size: 11px;
   letter-spacing: 3px;
   text-transform: uppercase;
@@ -96,9 +96,9 @@
         rgba(0, 0, 0, 0.65),
         rgba(0, 0, 0, 0.08)
       ),
-      url("/images/hero-fashion.jpg");
+      var(--hero-mobile-image);
     background-size: cover;
-    background-position: center;
+    background-position: center 15%;
   }
 
   .hero__content {
@@ -150,13 +150,8 @@
     font-size: 40px;
   }
 
-  .hero__button:hover {
-  background-color: #806044;
-  color: #ffffff;
-  }
-
   .hero__description {
-  font-size: 13px;
-  line-height: 1.8;
+    font-size: 13px;
+    line-height: 1.8;
   }
 }

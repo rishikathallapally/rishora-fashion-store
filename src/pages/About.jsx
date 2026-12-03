@@ -24,7 +24,7 @@ function About() {
             </p>
 
             <Link to="/shop" className="about-hero__link">
-                DISCOVER OUR COLLECTION <span aria-hidden="true">↗</span>
+              DISCOVER OUR COLLECTION <span aria-hidden="true">↗</span>
             </Link>
           </div>
 

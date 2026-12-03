@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Search,
   Heart,
@@ -25,6 +25,25 @@ function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
+  useEffect(() => {
+    if (!menuOpen && !searchOpen) {
+      return;
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        setSearchOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen, searchOpen]);
+
   function handleSearch(event) {
     event.preventDefault();
 
@@ -42,15 +61,20 @@ function Navbar() {
         <div className="navbar__main">
           <button
             className="navbar__menu-button"
-            onClick={() => { 
-              setMenuOpen((previous) => !previous); 
+            onClick={() => {
+              setMenuOpen((previous) => !previous);
               setSearchOpen(false);
             }}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
             type="button"
           >
-            {menuOpen ? ( <X size={23} aria-hidden="true" /> ) : ( <Menu size={23} aria-hidden="true" /> )}
+            {menuOpen ? (
+              <X size={23} aria-hidden="true" />
+            ) : (
+              <Menu size={23} aria-hidden="true" />
+            )}
           </button>
 
           <Link to="/" className="navbar__logo">
@@ -76,11 +100,12 @@ function Navbar() {
             <button
               className="navbar__icon-button"
               onClick={() => {
-              setSearchOpen((previous) => !previous);
-              setMenuOpen(false);
-            }}
+                setSearchOpen((previous) => !previous);
+                setMenuOpen(false);
+              }}
               aria-label={searchOpen ? "Close search" : "Open search"}
               aria-expanded={searchOpen}
+              aria-controls="navbar-search"
               type="button"
             >
               <Search size={19} strokeWidth={1.5} aria-hidden="true" />
@@ -126,6 +151,7 @@ function Navbar() {
         {menuOpen && (
           <nav
             className="navbar__mobile-links"
+            id="mobile-navigation"
             aria-label="Mobile navigation"
           >
             {navLinks.map((link) => (

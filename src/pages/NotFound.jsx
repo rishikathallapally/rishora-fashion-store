@@ -14,12 +14,12 @@ function NotFound() {
         have been moved.
       </p>
 
-       <Link
+        <Link
           to="/"
           className="not-found__link"
           aria-label="Return to the RISHORA homepage"
-       >
-            RETURN TO HOMEPAGE
+        >
+          RETURN TO HOMEPAGE
         </Link>
     </main>
   );

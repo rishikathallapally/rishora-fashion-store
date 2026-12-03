@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import getStoredArray from "../utils/storage";
 import "./Contact.css";
 
 function Contact() {
@@ -40,9 +41,7 @@ function Contact() {
       return;
     }
 
-    const previousMessages = JSON.parse(
-      localStorage.getItem("messages") || "[]"
-    );
+    const previousMessages = getStoredArray("messages");
 
     localStorage.setItem(
       "messages",
@@ -52,7 +51,9 @@ function Contact() {
       ])
     );
 
-    setSuccess("Thank you! Your message has been submitted.");
+    setSuccess(
+      "Thank you! Your message has been saved in this demo."
+    );
     setError("");
 
     setFormData({
@@ -167,6 +168,7 @@ function Contact() {
                 id="contact-subject"
                 className="contact-form__input"
                 name="subject"
+                type="text"
                 placeholder="What is this about?"
                 value={formData.subject}
                 onChange={handleChange}

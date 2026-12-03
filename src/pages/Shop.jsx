@@ -3,14 +3,16 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import products from "../data/products";
 import WishlistButton from "../components/WishlistButton";
+import getImagePath from "../utils/imagePath";
 import "./Shop.css";
 
 function ProductImage({ product }) {
   const [imageError, setImageError] = useState(false);
 
   return (
-    <Link to={`/product/${product.id}`}
-    aria-label={`View ${product.name} details`}
+    <Link
+      to={`/product/${product.id}`}
+      aria-label={`View ${product.name} details`}
     >
       {imageError ? (
         <div
@@ -22,7 +24,7 @@ function ProductImage({ product }) {
         </div>
       ) : (
         <img
-          src={product.image}
+          src={getImagePath(product.image)}
           alt={product.name}
           onError={() => setImageError(true)}
         />
@@ -35,34 +37,45 @@ function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const searchTerm = searchParams.get("search") || "";
-  const selectedCategory =
-    searchParams.get("category") || "all";
+
+  const validCategories = [
+    "all",
+    "women",
+    "men",
+    "accessories",
+  ];
+
+  const categoryParam = searchParams.get("category");
+
+  const selectedCategory = validCategories.includes(categoryParam)
+    ? categoryParam
+    : "all";
 
   const [sortOrder, setSortOrder] = useState("default");
 
-  function updateSearch(value) {
-    const updatedParams = new URLSearchParams(searchParams);
+function updateSearch(value) {
+  const updatedParams = new URLSearchParams(searchParams);
 
-    if (value.trim()) {
-      updatedParams.set("search", value);
-    } else {
-      updatedParams.delete("search");
-    }
-
-    setSearchParams(updatedParams, { replace: true });
+  if (value.trim()) {
+    updatedParams.set("search", value);
+  } else {
+    updatedParams.delete("search");
   }
 
-  function updateCategory(category) {
-    const updatedParams = new URLSearchParams(searchParams);
+  setSearchParams(updatedParams, { replace: true });
+}
 
-    if (category === "all") {
-      updatedParams.delete("category");
-    } else {
-      updatedParams.set("category", category);
-    }
+function updateCategory(category) {
+  const updatedParams = new URLSearchParams(searchParams);
 
-    setSearchParams(updatedParams);
+  if (category === "all") {
+    updatedParams.delete("category");
+  } else {
+    updatedParams.set("category", category);
   }
+
+  setSearchParams(updatedParams);
+}
 
   let filteredProducts = products.filter((product) => {
     const matchesSearch = product.name
@@ -130,7 +143,11 @@ function Shop() {
           </select>
         </div>
 
-        <div className="shop__filters" role="group" aria-label="Product categories">
+        <div
+          className="shop__filters"
+          role="group"
+          aria-label="Product categories"
+        >
           {categories.map((category) => (
             <button
               key={category.value}
@@ -168,8 +185,8 @@ function Shop() {
                 </h2>
 
                 <p className="shop__product-price">
-                    <span className="sr-only">Price: </span>
-                     ₹{product.price.toLocaleString("en-IN")}
+                  <span className="sr-only">Price: </span>
+                  ₹{product.price.toLocaleString("en-IN")}
                 </p>
 
                 <Link

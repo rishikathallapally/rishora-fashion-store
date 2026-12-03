@@ -1,38 +1,37 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
+import getStoredArray from "../utils/storage";
 import "./WishlistButton.css";
 
+
 function WishlistButton({ productId }) {
-  const [isWishlisted, setIsWishlisted] = useState(() => {
-    const wishlist = JSON.parse(
-      localStorage.getItem("wishlist") || "[]"
-    );
+  const [isWishlisted, setIsWishlisted] = useState(() =>
+    getStoredArray("wishlist").includes(productId)
+  );
 
-    return wishlist.includes(productId);
-  });
-
-  function toggleWishlist() {
-    const wishlist = JSON.parse(
-      localStorage.getItem("wishlist") || "[]"
-    );
-
-    let updatedWishlist;
-
-    if (wishlist.includes(productId)) {
-      updatedWishlist = wishlist.filter(
-        (id) => id !== productId
-      );
-    } else {
-      updatedWishlist = [...wishlist, productId];
+  useEffect(() => {
+    function syncWishlist() {
+      setIsWishlisted(getStoredArray("wishlist").includes(productId));
     }
 
-    localStorage.setItem(
-      "wishlist",
-      JSON.stringify(updatedWishlist)
-    );
+    window.addEventListener("wishlistUpdated", syncWishlist);
 
+    return () => {
+      window.removeEventListener("wishlistUpdated", syncWishlist);
+    };
+  }, [productId]);
+
+  function toggleWishlist() {
+    const wishlist = getStoredArray("wishlist");
+
+    const updatedWishlist = wishlist.includes(productId)
+      ? wishlist.filter((id) => id !== productId)
+      : [...wishlist, productId];
+
+    localStorage.setItem("wishlist", JSON.stringify(updatedWishlist));
     setIsWishlisted(updatedWishlist.includes(productId));
+    window.dispatchEvent(new Event("wishlistUpdated"));
   }
 
   return (

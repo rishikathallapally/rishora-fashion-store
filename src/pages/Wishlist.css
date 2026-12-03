@@ -220,16 +220,16 @@
   }
 
   .wishlist-page__grid {
-  column-gap: 12px;
+    column-gap: 12px;
   }
 
   .wishlist-card__actions {
-  gap: 10px;
+    gap: 10px;
   }
 
   .wishlist-card__view,
   .wishlist-card__remove {
-  font-size: 8px;
-  letter-spacing: 1px;
+    font-size: 8px;
+    letter-spacing: 1px;
   }
 }

@@ -23,7 +23,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(42px, 6vw, 68px);
   font-weight: 400;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .not-found__description {

@@ -75,6 +75,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .order-card__date,
@@ -196,6 +197,15 @@
 .order-history a:focus-visible {
   outline: 2px solid #806044;
   outline-offset: 4px;
+}
+
+.order-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 8px;
+  color: #79685c;
+  font-size: 12px;
 }
 
 @media (max-width: 650px) {

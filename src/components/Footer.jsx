@@ -13,38 +13,20 @@ function Footer() {
             Discover timeless fashion and effortless elegance.
             Style that speaks for you.
           </p>
-
-          <div className="footer__socials">
-            <a
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Instagram
-            </a>
-
-            <a
-              href="https://www.youtube.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              YouTube
-            </a>
-          </div>
         </div>
 
         <div>
           <h3 className="footer__heading">Quick Links</h3>
 
           <nav aria-label="Footer quick links">
-               <ul className="footer__links">
-                  <li><Link to="/">Home</Link></li>
-                  <li><Link to="/shop">Shop</Link></li>
-                  <li><Link to="/about">About Us</Link></li>
-                  <li><Link to="/contact">Contact</Link></li>
-               </ul>
+            <ul className="footer__links">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/shop">Shop</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+            </ul>
           </nav>
-       </div>
+        </div>
 
         <div>
           <h3 className="footer__heading">Customer Service</h3>
@@ -54,14 +36,21 @@ function Footer() {
               <li><Link to="/wishlist">My Wishlist</Link></li>
               <li><Link to="/cart">Shopping Cart</Link></li>
               <li><Link to="/contact">Help & Support</Link></li>
-           </ul>
+            </ul>
           </nav>
-       </div>
+        </div>
 
-        <div className="footer__contact">
-          <h3 className="footer__heading">Get In Touch</h3>
-          <p>support@rishora.com</p>
-          <p>Monday – Saturday</p>
+        <div>
+          <h3 className="footer__heading">Explore RISHORA</h3>
+          <p className="footer__description">
+            Browse our collection and discover your style.
+          </p>
+          <Link
+            to="/shop"
+            className="footer__explore-link"
+          >
+            Explore Collection
+          </Link>
         </div>
       </div>
 

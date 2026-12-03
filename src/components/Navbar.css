@@ -46,7 +46,7 @@
 }
 
 .navbar__link:hover {
-  color: #806044;;
+  color: #806044;
 }
 
 .navbar__actions {
@@ -143,13 +143,18 @@
     padding: 0 18px;
   }
 
+  .navbar__main {
+    gap: 12px;
+  }
+
   .navbar__logo {
-    font-size: 23px;
-    letter-spacing: 2px;
+    font-size: 21px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
   }
 
   .navbar__actions {
-    gap: 12px;
+    gap: 8px;
   }
 
   .navbar__actions svg {
@@ -157,23 +162,9 @@
     height: 18px;
   }
 
-  .navbar__main {
-  gap: 12px;
-  }
-
-  .navbar__logo {
-  font-size: 21px;
-  letter-spacing: 1.5px;
-  white-space: nowrap;
-  }
-
-  .navbar__actions {
-  gap: 8px;
-  }
-
   .navbar__icon-button,
   .navbar__icon-link,
   .navbar__menu-button {
-  padding: 3px;
+    padding: 3px;
   }
 }

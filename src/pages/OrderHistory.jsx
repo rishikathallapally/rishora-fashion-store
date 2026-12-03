@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import getImagePath from "../utils/imagePath";
 import "./OrderHistory.css";
 
 function OrderHistory() {
@@ -8,7 +9,15 @@ function OrderHistory() {
       localStorage.getItem("orders") || "[]"
     );
 
-    return Array.isArray(savedOrders) ? savedOrders : [];
+    return Array.isArray(savedOrders)
+      ? savedOrders.filter(
+        (order) =>
+          order &&
+          typeof order === "object" &&
+          order.id !== undefined &&
+          Array.isArray(order.items)
+        )
+      : [];
   } catch {
     return [];
   }
@@ -102,7 +111,7 @@ function OrderHistory() {
                         >
                           <div className="order-card__image">
                             <img
-                              src={`${import.meta.env.BASE_URL}${item.image.replace(/^\/+/, "")}`}
+                             src={getImagePath(item.image)}
                               alt={item.name || "Ordered product"}
                             />
                           </div>
@@ -137,15 +146,33 @@ function OrderHistory() {
                     </div>
 
                     <div className="order-card__total">
-                      <p className="order-card__label">
-                        Order Total
-                      </p>
+                      {order.subtotal !== undefined && (
+                        <>
+                          <div className="order-card__price-row">
+                            <span>Subtotal</span>
+                            <span>₹{formatPrice(order.subtotal)}</span>
+                          </div>
 
-                      <p>
-                        ₹{formatPrice(order.total)}
-                      </p>
+                    <div className="order-card__price-row">
+                      <span>Shipping</span>
+                      <span>
+                        {Number(order.shipping) === 0
+                          ? "Free"
+                          : `₹${formatPrice(order.shipping)}`}
+                      </span>
                     </div>
-                  </div>
+                  </>
+                )}
+
+                <p className="order-card__label">
+                  Order Total
+                </p>
+
+                <p>
+                  ₹{formatPrice(order.total)}
+                </p>
+               </div>
+              </div>
                 </article>
               ))}
             </div>

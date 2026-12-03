@@ -229,11 +229,16 @@
     padding: 14px;
   }
 
-  .contact-form__title {
-  overflow-wrap: anywhere;
-  }
-
+  .contact-form__title,
   .contact-info__title {
-  overflow-wrap: anywhere;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__input,
+  .contact-form__textarea,
+  .contact-form__button {
+    transition: none;
   }
 }

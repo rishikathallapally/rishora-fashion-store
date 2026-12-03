@@ -1,22 +1,26 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import products from "../data/products";
+import getImagePath from "../utils/imagePath";
+import getStoredArray from "../utils/storage";
 import "./Wishlist.css";
 
 function Wishlist() {
-  const [wishlist, setWishlist] = useState(() => {
-    return JSON.parse(localStorage.getItem("wishlist") || "[]");
-  });
+  const [wishlist, setWishlist] = useState(() =>
+    getStoredArray("wishlist")
+  );
 
   useEffect(() => {
     localStorage.setItem("wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
 
   function removeFromWishlist(productId) {
-    setWishlist((previousWishlist) =>
-      previousWishlist.filter((id) => id !== productId)
+    const updatedWishlist = wishlist.filter(
+      (id) => id !== productId
     );
+
+    setWishlist(updatedWishlist);
+    window.dispatchEvent(new Event("wishlistUpdated"));
   }
 
   const wishlistProducts = products.filter((product) =>
@@ -59,11 +63,11 @@ function Wishlist() {
           </div>
         ) : (
           <>
-            <p 
+            <p
               className="wishlist-page__count"
               aria-live="polite"
-              >
-                  Total Wishlist Items: {wishlistProducts.length}
+            >
+              Total Wishlist Items: {wishlistProducts.length}
             </p>
 
             <div className="wishlist-page__grid">
@@ -72,7 +76,7 @@ function Wishlist() {
                   <div className="wishlist-card__image">
                     <Link to={`/product/${product.id}`}>
                       <img
-                        src={product.image}
+                        src={getImagePath(product.image)}
                         alt={product.name}
                       />
                     </Link>
@@ -95,12 +99,12 @@ function Wishlist() {
                     </Link>
 
                     <button
-                        type="button"
-                        className="wishlist-card__remove"
-                        onClick={() => removeFromWishlist(product.id)}
-                        aria-label={`Remove ${product.name} from wishlist`}
+                      type="button"
+                      className="wishlist-card__remove"
+                      onClick={() => removeFromWishlist(product.id)}
+                      aria-label={`Remove ${product.name} from wishlist`}
                     >
-                        Remove
+                      Remove
                     </button>
                   </div>
                 </article>

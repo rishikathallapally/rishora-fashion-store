@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import products from "../data/products";
+import getImagePath from "../utils/imagePath";
+import { getValidCart, default as getStoredArray } from "../utils/storage";
 import "./ProductDetails.css";
 
 function ProductDetails() {
@@ -11,20 +13,6 @@ function ProductDetails() {
   const product = products.find(
     (item) => item.id === Number(id)
   );
-
-  const [selectedSize, setSelectedSize] = useState("");
-const [quantity, setQuantity] = useState(1);
-const [previousId, setPreviousId] = useState(id);
-
-if (previousId !== id) {
-  setPreviousId(id);
-  setSelectedSize("");
-  setQuantity(1);
-}
-
-  const [wishlist, setWishlist] = useState(() => {
-    return JSON.parse(localStorage.getItem("wishlist") || "[]");
-  });
 
   if (!product) {
     return (
@@ -35,13 +23,21 @@ if (previousId !== id) {
     );
   }
 
-  const isAccessory = product.category === "accessories";
+  return <ProductDetailsContent key={product.id} product={product} />;
+}
 
+function ProductDetailsContent({ product }) {
+  const [selectedSize, setSelectedSize] = useState("");
+  const [quantity, setQuantity] = useState(1);
+
+  const [wishlist, setWishlist] = useState(() =>
+    getStoredArray("wishlist")
+  );
+
+  const isAccessory = product.category === "accessories";
   const sizes = ["S", "M", "L", "XL"];
 
-  // Accessories automatically use One Size.
   const cartSize = isAccessory ? "One Size" : selectedSize;
-
   const isWishlisted = wishlist.includes(product.id);
 
   function toggleWishlist() {
@@ -61,35 +57,37 @@ if (previousId !== id) {
       "wishlist",
       JSON.stringify(updatedWishlist)
     );
+    window.dispatchEvent(new Event("wishlistUpdated"));
   }
 
   function handleAddToCart() {
-  const savedCart = JSON.parse(
-    localStorage.getItem("cart") || "[]"
-  );
+    const cart = getValidCart();
 
-  const cart = Array.isArray(savedCart) ? savedCart : [];
+    const existingItem = cart.find(
+      (item) =>
+        item.id === product.id &&
+        item.size === cartSize
+    );
 
-  const existingItem = cart.find(
-    (item) =>
-      item.id === product.id &&
-      item.size === cartSize
-  );
+    if (existingItem) {
+      if (existingItem.quantity + quantity > 10) {
+        alert("You can add a maximum of 10 units of this product per size.");
+        return;
+      }
 
-  if (existingItem) {
-    existingItem.quantity += quantity;
-  } else {
-    cart.push({
-      ...product,
-      size: cartSize,
-      quantity,
-    });
+      existingItem.quantity += quantity;
+    } else {
+      cart.push({
+        ...product,
+        size: cartSize,
+        quantity,
+      });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert("Product added to cart!");
   }
-
-  localStorage.setItem("cart", JSON.stringify(cart));
-
-  alert("Product added to cart!");
-}
 
   return (
     <main className="product-details">
@@ -101,7 +99,7 @@ if (previousId !== id) {
         <div className="product-details__layout">
           <div className="product-details__image-wrap">
             <img
-              src={product.image}
+              src={getImagePath(product.image)}
               alt={`${product.name} - RISHORA fashion collection`}
               className="product-details__image"
             />
@@ -134,9 +132,9 @@ if (previousId !== id) {
               type="button"
               aria-pressed={isWishlisted}
               aria-label={
-                    isWishlisted
-                      ? `Remove ${product.name} from wishlist`
-                      : `Add ${product.name} to wishlist`
+                isWishlisted
+                  ? `Remove ${product.name} from wishlist`
+                  : `Add ${product.name} to wishlist`
               }
             >
               <Heart
@@ -159,7 +157,11 @@ if (previousId !== id) {
                   Select Size
                 </h3>
 
-                <div className="product-details__sizes" role="group" aria-label="Select product size">
+                <div
+                  className="product-details__sizes"
+                  role="group"
+                  aria-label="Select product size"
+                >
                   {sizes.map((size) => (
                     <button
                       key={size}
@@ -184,7 +186,11 @@ if (previousId !== id) {
             </h3>
 
             <div className="product-details__quantity">
-              <div className="product-details__quantity-control" role="group" aria-label="Select product quantity">
+              <div
+                className="product-details__quantity-control"
+                role="group"
+                aria-label="Select product quantity"
+              >
                 <button
                   type="button"
                   onClick={() =>
@@ -200,7 +206,9 @@ if (previousId !== id) {
 
                 <button
                   type="button"
-                  onClick={() => setQuantity(Math.min(10, quantity + 1))}
+                  onClick={() =>
+                    setQuantity(Math.min(10, quantity + 1))
+                  }
                   disabled={quantity >= 10}
                   aria-label="Increase quantity"
                 >

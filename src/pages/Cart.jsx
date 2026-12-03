@@ -1,12 +1,13 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { getValidCart } from "../utils/storage";
+import getImagePath from "../utils/imagePath";
+import { getShippingCost } from "../utils/shipping";
 import "./Cart.css";
 
 function Cart() {
-  const [cart, setCart] = useState(() => {
-    return JSON.parse(localStorage.getItem("cart") || "[]");
-  });
+  const [cart, setCart] = useState(getValidCart);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
@@ -16,7 +17,7 @@ function Cart() {
     setCart((previousCart) =>
       previousCart.map((item) =>
         item.id === productId && item.size === size
-          ? { ...item, quantity: item.quantity + 1 }
+          ? { ...item, quantity: Math.min(10, item.quantity + 1) }
           : item
       )
     );
@@ -46,7 +47,8 @@ function Cart() {
     (total, item) => total + item.price * item.quantity,
     0
   );
-
+  const shipping = getShippingCost(subtotal);
+  const total = subtotal + shipping;
   const totalItems = cart.reduce(
     (total, item) => total + item.quantity,
     0
@@ -95,7 +97,7 @@ function Cart() {
                   key={`${item.id}-${item.size}`}
                 >
                   <div className="cart-item__image">
-                    <img src={item.image} alt={item.name} />
+                    <img src={getImagePath(item.image)} alt={item.name} />
                   </div>
 
                   <div className="cart-item__details">
@@ -115,7 +117,7 @@ function Cart() {
                       <div
                         className="cart-item__quantity"
                         role="group"
-                        aria-label={`Quantity for ${item.name}`}
+                        aria-label={`Quantity for ${item.name}, size ${item.size}`}
                       >
                         <button
                           type="button"
@@ -123,7 +125,7 @@ function Cart() {
                             decreaseQuantity(item.id, item.size)
                           }
                           disabled={item.quantity <= 1}
-                          aria-label={`Decrease quantity of ${item.name}`}
+                          aria-label={`Decrease quantity of ${item.name}, size ${item.size}`}
                         >
                           −
                         </button>
@@ -137,7 +139,8 @@ function Cart() {
                           onClick={() =>
                             increaseQuantity(item.id, item.size)
                           }
-                          aria-label={`Increase quantity of ${item.name}`}
+                          aria-label={`Increase quantity of ${item.name}, size ${item.size}`}
+                          disabled={item.quantity >= 10}
                         >
                           +
                         </button>
@@ -149,7 +152,7 @@ function Cart() {
                         onClick={() =>
                           removeFromCart(item.id, item.size)
                         }
-                        aria-label={`Remove ${item.name} from cart`}
+                        aria-label={`Remove ${item.name}, size ${item.size} from cart`}
                       >
                         Remove
                       </button>
@@ -181,12 +184,16 @@ function Cart() {
 
               <div className="cart-summary__row">
                 <span>Shipping</span>
-                <span>Free</span>
+                <span>
+                  {shipping === 0
+                    ? "Free"
+                    : `₹${shipping.toLocaleString("en-IN")}`}
+                </span>
               </div>
 
               <div className="cart-summary__total">
                 <span>Total</span>
-                <span>₹{subtotal.toLocaleString("en-IN")}</span>
+                <span>₹{total.toLocaleString("en-IN")}</span>
               </div>
 
               <Link

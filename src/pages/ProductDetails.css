@@ -161,9 +161,6 @@
   color: #493326;
   font-size: 19px;
   cursor: pointer;
-}
-
-.product-details__quantity-control button {
   transition: background-color 0.2s ease;
 }
 
